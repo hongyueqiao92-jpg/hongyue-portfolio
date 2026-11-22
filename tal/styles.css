@@ -1,0 +1,17 @@
+.tal-case .shell { max-width: 1280px; }
+.tal-case .site-header { min-height: 72px; height: auto; border-bottom: 1px solid var(--line); }
+.tal-hero { padding: clamp(42px, 8vw, 104px) 0 clamp(38px, 6vw, 80px); }
+.tal-hero h1 { font-size: clamp(32px, 6vw, 76px); line-height: 1.13; letter-spacing: -.045em; }
+.tal-case .chapter h2 { font-size: clamp(24px, 3.6vw, 44px); line-height: 1.28; }
+.tal-rows, .tal-timeline { margin-top: 28px; }
+.tal-timeline { list-style: none; padding: 0; counter-reset: step; }
+.tal-rows > div, .tal-timeline > li { display: grid; grid-template-columns: minmax(132px, 1fr) 3fr; gap: 6px 24px; padding: 16px 0; border-top: 1px solid var(--line); }
+.tal-timeline > li { counter-increment: step; }
+.tal-timeline strong::before { content: "0" counter(step) " "; color: var(--secondary); margin-right: 8px; }
+.tal-rows dt { font-weight: 600; }
+.tal-rows dd, .tal-timeline p { color: var(--secondary); }
+.tal-status { margin-top: 18px; color: #755629; }
+.tal-figure { margin-top: 28px; }
+@media (max-width: 600px) {
+  .tal-rows > div, .tal-timeline > li { grid-template-columns: 1fr; }
+}
