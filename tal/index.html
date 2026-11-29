@@ -3,12 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="好未来教育产品体验设计实践：学生端 1V1 私聊与提醒，以及教师端云课堂 V3.0 方案。">
+  <meta name="description" content="好未来教育产品体验设计实践：学生端 1V1 私聊与提醒，以及教师端云课堂 V3.0 方案。">
   <title>好未来｜教育产品体验设计实践</title>
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
-
 <link rel="canonical" href="https://hongyueqiao92-jpg.github.io/hongyue-portfolio/tal/">
 <meta property="og:url" content="https://hongyueqiao92-jpg.github.io/hongyue-portfolio/tal/">
 </head>
@@ -24,6 +23,22 @@
         <p class="eyebrow">好未来</p>
         <h1>教育产品体验设计实践</h1>
         <p class="reading intro">直播课里，教师如何关注到一个学生？不同课态下，教师又需要怎样的授课工作台？我分别从学生互动与教师授课两个场景展开设计。</p>
+        <div class="tal-evidence-grid tal-hero-evidence">
+          <figure class="tal-figure">
+            <a class="image-frame zoom-trigger tal-image-link" href="assets/student-reminder.png" data-label="学生端提醒界面" aria-label="放大查看学生端提醒界面">
+              <img src="assets/student-reminder.png" width="958" height="718" loading="eager" decoding="async" alt="旧版学生端课堂界面中的一对一提醒，视频人像已遮挡。">
+              <span class="tal-image-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>学生端直播课堂 · 1V1 私聊与提醒已上线</figcaption>
+          </figure>
+          <figure class="tal-figure">
+            <a class="image-frame zoom-trigger tal-image-link" href="assets/teacher-workbench.png" data-label="教师端工作台" aria-label="放大查看教师端工作台">
+              <img src="assets/teacher-workbench.png" width="1190" height="686" loading="eager" decoding="async" alt="云课堂 V3.0 设计稿中的投屏画布、侧边功能和底部操作栏。">
+              <span class="tal-image-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>教师端云课堂 V3.0 · 设计完成，未上线</figcaption>
+          </figure>
+        </div>
       </div>
       <nav class="chapters" aria-label="项目章节">
         <a href="#overview" data-section="overview">项目概览</a>
@@ -44,34 +59,85 @@
       <section class="chapter" id="student" aria-labelledby="student-title">
         <p class="eyebrow" lang="en">02 / Student Experience</p>
         <h2 id="student-title">把面试时的构想推进到真实课堂</h2>
-        <ol class="tal-timeline">
-          <li><strong>应聘阶段</strong><p>我在好未来的面试方案中首次提出 1V1 私聊与提醒构想。</p></li>
-          <li><strong>入职后</strong><p>负责学生端体验设计时，我发现直播小班课中的个别辅导、鼓励和提醒场景，为这个构想提供了落地机会。</p></li>
-          <li><strong>研究与设计</strong><p>我主动推进，独立完成用户访谈和场景归纳。按沟通对象、教学环节、原因、形式和目标拆解需求，将较长的辅导与沟通归入私聊，将短时触达归入提醒。</p></li>
-          <li><strong>协作上线</strong><p>我持续跟进设计落地，与团队协作推动两项功能上线。上线后的量化收益仍待核实。</p></li>
-        </ol>
+        <div class="tal-evidence-split tal-research">
+          <ol class="tal-timeline">
+            <li><strong>应聘阶段</strong><p>我在好未来的面试方案中首次提出 1V1 私聊与提醒构想。</p></li>
+            <li><strong>入职后</strong><p>负责学生端体验设计时，我发现直播小班课中的个别辅导、鼓励和提醒场景，为这个构想提供了落地机会。</p></li>
+            <li><strong>研究与设计</strong><p>我主动推进，独立完成用户访谈和场景归纳，从沟通对象、教学环节、触发原因、形式和目标拆解需求。</p></li>
+            <li><strong>协作上线</strong><p>我持续跟进设计落地，与团队协作推动两项功能上线。上线后的量化收益仍待核实。</p></li>
+          </ol>
+          <figure class="tal-figure">
+            <a class="image-frame zoom-trigger tal-image-link" href="assets/page_09.png" data-label="学生端场景分析" aria-label="放大查看学生端场景分析">
+              <img src="assets/page_09.png" width="2560" height="1440" loading="lazy" decoding="async" alt="旧版课堂互动场景分析图，归纳沟通对象、环节、原因与形式。">
+              <span class="tal-image-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>访谈后的课堂沟通场景归纳</figcaption>
+          </figure>
+        </div>
       </section>
       <section class="chapter" id="interaction" aria-labelledby="interaction-title">
         <p class="eyebrow" lang="en">03 / Interaction Design</p>
         <h2 id="interaction-title">按沟通时长与方式拆开两条路径</h2>
-        <dl class="tal-rows">
-          <div><dt>1V1 私聊</dt><dd>辅导或深入沟通时，教师与单个学生进入音视频私聊。设计用可见、可控的遮罩提示私聊状态，兼顾该生的隐私与其他学生的课堂体验。</dd></div>
-          <div><dt>1V1 提醒</dt><dd>需要短时触达时，教师可一键提醒，通过动效、音效或气泡传递提示，也可用私聊点赞给予鼓励。设计目标是尽量少打断课堂。</dd></div>
-        </dl>
-        <figure class="tal-figure">
-          <div class="image-frame"><img src="student-interaction.svg" width="1000" height="440" alt="个别辅导或深入沟通进入 1V1 音视频私聊；即时提醒或鼓励通过短时提示触达。"></div>
-          <figcaption><span>学生端交互结构，依据设计档案自主绘制</span><a class="zoom-trigger" href="student-interaction.svg" data-label="学生端交互结构" aria-label="放大学生端交互结构">↗</a></figcaption>
-        </figure>
+        <div class="tal-evidence-split tal-decision">
+          <dl class="tal-rows">
+            <div><dt>1V1 私聊</dt><dd>辅导或深入沟通时，教师与单个学生进入音视频私聊。设计用可见、可控的遮罩提示私聊状态，兼顾该生的隐私与其他学生的课堂体验。</dd></div>
+            <div><dt>1V1 提醒</dt><dd>需要短时触达时，教师可一键提醒，通过动效、音效或气泡传递提示，也可用私聊点赞给予鼓励。设计目标是尽量少打断课堂。</dd></div>
+          </dl>
+          <figure class="tal-figure">
+            <a class="image-frame zoom-trigger tal-image-link" href="assets/page_10.png" data-label="学生端功能设计" aria-label="放大查看学生端功能设计">
+              <img src="assets/page_10.png" width="2560" height="1440" loading="lazy" decoding="async" alt="旧版功能设计表，对照较长音视频私聊与短时提醒的适用场景。">
+              <span class="tal-image-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>私聊与提醒的场景对照</figcaption>
+          </figure>
+        </div>
+        <div class="tal-interaction-images">
+          <figure class="tal-figure">
+            <a class="image-frame zoom-trigger tal-image-link" href="assets/student-private-chat.png" data-label="学生端私聊界面" aria-label="放大查看学生端私聊界面">
+              <img src="assets/student-private-chat.png" width="1111" height="733" loading="lazy" decoding="async" alt="学生课堂界面，顶部视频人像已遮挡，保留下方课程内容。">
+              <span class="tal-image-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>1V1 私聊 · 私聊期间保留课堂内容</figcaption>
+          </figure>
+          <figure class="tal-figure">
+            <a class="image-frame zoom-trigger tal-image-link" href="assets/student-reminder.png" data-label="学生端提醒界面" aria-label="放大查看学生端提醒界面">
+              <img src="assets/student-reminder.png" width="958" height="718" loading="lazy" decoding="async" alt="课堂提醒设计，黄色提示条出现在题目上方，顶部视频人像已遮挡。">
+              <span class="tal-image-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>1V1 提醒 · 提示出现在题目上方</figcaption>
+          </figure>
+        </div>
       </section>
       <section class="chapter" id="teacher" aria-labelledby="teacher-title">
         <p class="eyebrow" lang="en">04 / Teacher Experience</p>
         <h2 id="teacher-title">用一套授课架构承接不同课态</h2>
         <p class="tal-status"><strong>教师端云课堂 V3.0：设计方案已完成，未正式上线。</strong></p>
-        <p class="reading intro">既有版本分别服务纯面授投影，以及使用触屏设备的新面授与双师课堂。两套界面的功能分类、操作方式与识别性存在差异，新功能也难以在原结构中扩展。</p>
-        <p class="reading intro">我主导梳理整体信息架构与融合方案，明确最大功能范围，并将功能划为全局信息、教学内容、教学辅助、通用功能、互动功能和教学工具六类。统一框架保留按课态、学科增删功能的空间。</p>
+        <div class="tal-evidence-split">
+          <p class="reading intro">既有版本分别服务纯面授投影，以及使用触屏设备的新面授与双师课堂。两套界面的功能分类、操作方式与识别性存在差异，新功能也难以在原结构中扩展。</p>
+          <figure class="tal-figure">
+            <a class="image-frame zoom-trigger tal-image-link" href="assets/page_06.png" data-label="教师端版本对比" aria-label="放大查看教师端版本对比">
+              <img src="assets/page_06.png" width="2560" height="1440" loading="lazy" decoding="async" alt="旧版 V1.0、V2.0 与 V3.0 方案对比，包括课态、硬件及布局。">
+              <span class="tal-image-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>既有版本的课态、设备与布局对照</figcaption>
+          </figure>
+        </div>
+        <div class="tal-evidence-split tal-architecture">
+          <p class="reading intro">我主导梳理整体信息架构与融合方案，明确最大功能范围，并将功能划为全局信息、教学内容、教学辅助、通用功能、互动功能和教学工具六类。统一框架保留按课态、学科增删功能的空间。</p>
+          <figure class="tal-figure">
+            <a class="image-frame zoom-trigger tal-image-link" href="assets/page_07.png" data-label="教师端六区架构和工作台" aria-label="放大查看教师端六区架构和工作台">
+              <img src="assets/teacher-six-zones.png" width="1068" height="590" loading="lazy" decoding="async" alt="原设计稿的六区架构，教学内容居中，两侧及底部分布操作区。">
+              <span class="tal-image-zoom" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>原设计稿中的六区布局，点击查看完整方案</figcaption>
+          </figure>
+        </div>
         <figure class="tal-figure">
-          <div class="image-frame"><img src="teacher-architecture.svg" width="1000" height="480" alt="统一授课架构下有六个功能区：全局信息、教学内容、教学辅助、通用功能、互动功能和教学工具。"></div>
-          <figcaption><span>教师端六区信息架构，自主绘制的方案示意</span><a class="zoom-trigger" href="teacher-architecture.svg" data-label="教师端六区信息架构" aria-label="放大教师端六区信息架构">↗</a></figcaption>
+          <a class="image-frame zoom-trigger tal-image-link" href="assets/teacher-workbench.png" data-label="教师端授课工作台" aria-label="放大查看教师端授课工作台">
+            <img src="assets/teacher-workbench.png" width="1190" height="686" loading="lazy" decoding="async" alt="教师端授课工作台方案，呈现黑板画布、侧边工具和底部控件。">
+            <span class="tal-image-zoom" aria-hidden="true">↗</span>
+          </a>
+          <figcaption>授课工作台方案 · 教学画布与操作区</figcaption>
         </figure>
         <p class="reading intro">方案支持左右换位以适应教师站位，将主操作区置于底部，并参考教师身高与人体工程学确定触达高度。</p>
       </section>

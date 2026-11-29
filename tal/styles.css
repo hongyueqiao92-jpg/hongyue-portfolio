@@ -1,7 +1,7 @@
 .tal-case .shell { max-width: 1280px; }
 .tal-case .site-header { min-height: 72px; height: auto; border-bottom: 1px solid var(--line); }
 .tal-hero { padding: clamp(42px, 8vw, 104px) 0 clamp(38px, 6vw, 80px); }
-.tal-hero h1 { font-size: clamp(32px, 6vw, 76px); line-height: 1.13; letter-spacing: -.045em; }
+.tal-hero h1 { font-size: clamp(32px, 6vw, 76px); line-height: 1.13; letter-spacing: normal; }
 .tal-case .chapter h2 { font-size: clamp(24px, 3.6vw, 44px); line-height: 1.28; }
 .tal-rows, .tal-timeline { margin-top: 28px; }
 .tal-timeline { list-style: none; padding: 0; counter-reset: step; }
@@ -10,8 +10,70 @@
 .tal-timeline strong::before { content: "0" counter(step) " "; color: var(--secondary); margin-right: 8px; }
 .tal-rows dt { font-weight: 600; }
 .tal-rows dd, .tal-timeline p { color: var(--secondary); }
-.tal-status { margin-top: 18px; color: #755629; }
+.tal-status { margin-top: 18px; color: var(--ink); }
 .tal-figure { margin-top: 28px; }
 @media (max-width: 600px) {
   .tal-rows > div, .tal-timeline > li { grid-template-columns: 1fr; }
+}
+
+.tal-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  margin-top: 28px;
+}
+.tal-evidence-grid .tal-figure { min-width: 0; margin-top: 0; }
+.tal-hero-evidence { margin-top: clamp(28px, 4vw, 48px); }
+.tal-figure .tal-image-link {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-color: var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+}
+.tal-case .tal-figure .tal-image-link { overflow: visible; }
+.tal-evidence-grid .tal-image-link { aspect-ratio: 16 / 10; }
+.tal-evidence-grid .tal-image-link img { position: absolute; inset: 0; height: 100%; object-fit: contain; }
+.tal-image-zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--secondary);
+  background: #fff;
+}
+.tal-image-link:hover .tal-image-zoom,
+.tal-image-link:focus-visible .tal-image-zoom { background: var(--ink); color: #fff; }
+.tal-figure figcaption { display: block; }
+@media (max-width: 600px) {
+  .tal-evidence-grid { grid-template-columns: 1fr; }
+  .tal-case .wordmark { font-size: 18px; white-space: nowrap; }
+  .tal-case .project-context { font-size: 12px; text-align: right; }
+}
+
+.tal-evidence-split,
+.tal-interaction-images {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  margin-top: 32px;
+}
+.tal-research,
+.tal-decision { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.tal-evidence-split > *,
+.tal-interaction-images > .tal-figure { min-width: 0; margin-top: 0; }
+.tal-decision .tal-rows > div { grid-template-columns: minmax(0, 1fr); }
+.tal-interaction-images {
+  align-items: end;
+  margin-top: clamp(32px, 5vw, 64px);
+}
+.tal-architecture { margin-bottom: clamp(32px, 5vw, 64px); }
+@media (max-width: 800px) {
+  .tal-evidence-split, .tal-interaction-images { grid-template-columns: minmax(0, 1fr); }
 }
