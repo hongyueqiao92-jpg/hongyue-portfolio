@@ -10,12 +10,15 @@
 
 <link rel="canonical" href="https://hongyueqiao92-jpg.github.io/hongyue-portfolio/nextedu/">
 <meta property="og:url" content="https://hongyueqiao92-jpg.github.io/hongyue-portfolio/nextedu/">
+<link rel="stylesheet" href="../arrow-motif.css">
+<link rel="stylesheet" href="../case-navigation.css">
+<script src="../case-navigation.js" defer></script>
 </head>
 <body class="nextedu">
   <a class="skip-link" href="#main">跳至项目内容</a>
   <div class="shell">
     <header class="site-header" id="top">
-      <a class="wordmark" href="../education/index.html#nextedu">Education Design ↗</a>
+      <a class="wordmark" href="../education/index.html#nextedu"><span class="three-square-mark arrow-left" aria-hidden="true"></span> Education Design</a>
       <span class="project-context">教育项目 / 独立产品探索</span>
     </header>
     <main id="main">
@@ -24,10 +27,11 @@
         <p class="subtitle">AI 教育研究与创新平台</p>
         <p class="reading">从日常竞品研究出发，把零散的资料整理成可查阅、可比较的研究空间。</p>
       </div>
-      <nav class="chapters" aria-label="项目章节">
-        <a href="#opportunity">产品机会</a><a href="#architecture">产品架构</a>
-        <a href="#exploration">二维定位</a><a href="#collaboration">AI 协同</a>
+      <div class="case-layout"><nav style="--chapter-rail-height: 192px" class="chapters" aria-label="项目章节">
+        <a href="#opportunity"><span class="chapter-label">产品机会</span></a><a href="#architecture"><span class="chapter-label">产品架构</span></a>
+        <a href="#exploration"><span class="chapter-label">二维定位</span></a><a href="#collaboration"><span class="chapter-label">AI 协同</span></a>
       </nav>
+<div class="case-content">
       <section class="chapter" id="opportunity">
         <p class="eyebrow" lang="en">01 / Product Opportunity</p>
         <h2>从一次次找竞品，到建立持续研究的入口</h2>
@@ -43,11 +47,17 @@
           <div><dt>行业洞察</dt><dd>跟踪政策和行业趋势，为产品判断补充外部背景。</dd></div>
           <div><dt>家庭教育</dt><dd>承接儿童发展与家庭教育学习需求，保留独立入口。</dd></div>
         </dl>
+        <figure class="research-interface">
+          <a href="../assets/nextedu-research.jpg" aria-label="查看 NextEdu 知识研究界面原图">
+            <img src="../assets/nextedu-research.jpg" width="2718" height="1698" loading="lazy" decoding="async" alt="NextEdu 知识研究界面，展示 ISTE AI 标准、PBL 框架及原文入口。">
+          </a>
+          <figcaption>知识研究界面：从框架要点继续查阅原文。</figcaption>
+        </figure>
       </section>
       <section class="chapter" id="exploration">
         <p class="eyebrow" lang="en">03 / Visual Exploration</p>
         <h2>用二维位置表达竞品之间的关系</h2>
-        <p class="reading intro">我提出让产品名称成为定位图上的节点。横轴观察产品支持的学习深度与能力培养，纵轴观察 AI 与产品核心体验的结合程度。两个维度放在一起，方便从整体分布回到具体产品。</p>
+        <p class="reading intro">逐个查阅只能看到单个产品。我提出将产品名称放进同一张图，用横轴比较学习深度与能力培养，用纵轴比较 AI 与核心体验的结合程度。读者可以先看分布，再回到具体产品。</p>
         <figure class="positioning">
           <div class="axis-y">AI 原生程度 <span aria-hidden="true">↑</span></div>
           <div class="plot" role="group" aria-label="二维定位示意图，向右学习深度提高，向上 AI 原生程度提高">
@@ -57,12 +67,10 @@
             <div><h3>传统能力培养</h3><p>以课程、练习等机制支持能力积累</p></div>
           </div>
           <div class="axis-x">学习深度／能力培养 <span aria-hidden="true">→</span></div>
-          <figcaption>四象限为作品集交互示意。区域名称用于解释读图方式，图中未放置真实产品节点或评分。</figcaption>
+          <figcaption>二维定位模型示意</figcaption>
         </figure>
-        <dl class="editorial-rows">
-          <div><dt>我提出</dt><dd>用二维坐标呈现竞品分布，并从学习深度和 AI 原生程度观察差异。</dd></div>
-          <div><dt>WorkBuddy 扩展</dt><dd>后续扩展三维视图与列表对比。我体验后发现操作变复杂，提出精简方向，由 WorkBuddy 整理并实现调整。</dd></div>
-        </dl>
+        <h3 class="iteration-heading">为什么提出精简视图</h3>
+        <p class="reading intro">WorkBuddy 在二维定位之外扩展了三维视图与列表对比。我试用后发现操作变复杂，提出精简方向，再由 WorkBuddy 实现调整。</p>
       </section>
       <section class="chapter" id="collaboration">
         <p class="eyebrow" lang="en">04 / AI Native Collaboration</p>
@@ -70,13 +78,13 @@
         <p class="reading intro">我定义需求、定位与核心交互，并决定体验迭代的取舍。ChatGPT 协助梳理产品逻辑、信息架构与方案。WorkBuddy 实现前后台、数据结构和更新机制，并根据反馈调整页面。</p>
         <dl class="editorial-rows">
           <div><dt>已实现功能</dt><dd>历史代码与交付记录包含四模块导航、竞品库及可视化、后台管理入口、JSON 数据读写与更新脚本。</dd></div>
-          <div><dt>已完成设计探索</dt><dd>提出二维定位，评估三维与列表扩展带来的复杂度，并推动精简。分类及评分规则仍待验证。</dd></div>
+          <div><dt>定位规则待验证</dt><dd>产品分类及评分规则仍需验证。</dd></div>
           <div><dt>线上运行待验证</dt><dd>当前线上版本、功能可用性、竞品数据真实性与更新质量尚未核实。</dd></div>
           <div><dt>真实研究收益待验证</dt><dd>还需观察目标用户能否读懂两轴、完成真实竞品研究任务，以及实际效率和持续使用情况。</dd></div>
         </dl>
       </section>
-    </main>
-    <footer><a href="../education/index.html#nextedu">← 返回教育项目</a><a href="#top">回到顶部 ↑</a></footer>
+    </div></div></main>
+    <footer><a href="../education/index.html#nextedu"><span class="three-square-mark arrow-left" aria-hidden="true"></span> 返回教育项目</a><a href="#top">回到顶部 <span class="three-square-mark arrow-up" aria-hidden="true"></span></a></footer>
   </div>
 </body>
 </html>

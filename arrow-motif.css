@@ -1,0 +1,16 @@
+.three-square-mark {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 8px;
+  height: 12px;
+  vertical-align: -1px;
+  background:
+    linear-gradient(currentColor, currentColor) left top / 4px 4px no-repeat,
+    linear-gradient(currentColor, currentColor) left bottom / 4px 4px no-repeat,
+    linear-gradient(currentColor, currentColor) right center / 4px 4px no-repeat;
+}
+.three-square-mark.arrow-left { rotate: 180deg; }
+.three-square-mark.arrow-up { rotate: -90deg; }
+.three-square-mark.arrow-down { rotate: 90deg; }
+.three-square-mark.arrow-up-right { rotate: -45deg; }
+.three-square-mark.arrow-down-right { rotate: 45deg; }

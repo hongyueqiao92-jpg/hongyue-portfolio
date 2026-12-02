@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美团会员成长中心 V3.0 改版 · 项目文档</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --brand:#F5A623;
+      --brand-2:#FFB84D;
+      --brand-3:#FFF4DF;
+      --brand-dark:#C47E00;
+      --ink:#1F1F1F;
+      --ink-2:#4A4A4A;
+      --ink-3:#7A7A7A;
+      --line:#F0E6D3;
+      --line-2:#FDF6EA;
+      --surface:#FFFFFF;
+      --bg:#FFFBF5;
+      --shadow:0 10px 40px rgba(196,126,0,0.08);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:"Noto Sans SC","Inter Tight",system-ui,-apple-system,"PingFang SC",sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      line-height:1.75;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:var(--brand-dark);text-decoration:none;}
+    img{max-width:100%;height:auto;display:block;}
+
+    /* Nav */
+    .nav{
+      position:sticky;top:0;z-index:100;
+      background:rgba(255,251,245,0.92);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      max-width:1100px;margin:0 auto;padding:14px 24px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .nav-title{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-0.01em;}
+    .nav-title span{color:var(--brand-dark);}
+    a.nav-title:hover{text-decoration:underline;text-underline-offset:4px;}
+
+    /* Hero */
+    .hero{
+      max-width:1100px;margin:0 auto;padding:72px 24px 56px;
+      text-align:center;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      font-size:13px;font-weight:700;letter-spacing:0.18em;
+      color:var(--brand-dark);text-transform:uppercase;
+      margin-bottom:18px;
+    }
+    .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--brand);}
+    h1{font-size:48px;font-weight:900;line-height:1.15;letter-spacing:-0.02em;margin-bottom:18px;}
+    h1 .gr{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .hero .sub{font-size:18px;color:var(--ink-2);max-width:720px;margin:0 auto 32px;line-height:1.7;}
+    .meta{
+      display:inline-flex;flex-wrap:wrap;justify-content:center;gap:10px;
+    }
+    .meta span{
+      background:#fff;border:1px solid var(--line);border-radius:999px;
+      padding:9px 18px;font-size:13px;font-weight:600;color:var(--ink-2);
+    }
+    .meta .role{color:var(--ink);background:var(--brand-3);border-color:var(--brand-2);}
+
+    /* Sections */
+    section{
+      max-width:1100px;margin:0 auto;padding:64px 24px;
+      border-bottom:1px solid var(--line);
+    }
+    section:last-of-type{border-bottom:none;}
+    .sec-head{margin-bottom:36px;}
+    .sec-num{
+      font-family:"Inter Tight";font-size:13px;font-weight:800;color:var(--brand-dark);
+      letter-spacing:0.12em;margin-bottom:8px;
+    }
+    h2{font-size:30px;font-weight:800;line-height:1.25;margin-bottom:12px;}
+    h3{font-size:20px;font-weight:700;margin:36px 0 14px;}
+    .sec-desc{color:var(--ink-2);font-size:16px;max-width:780px;line-height:1.75;}
+
+    /* Cards */
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:28px 0;}
+    .card{
+      background:var(--surface);border:1px solid var(--line);border-radius:16px;
+      padding:22px;box-shadow:var(--shadow);
+    }
+    .card .kpi{
+      font-family:"Inter Tight";font-size:40px;font-weight:800;color:var(--brand-dark);line-height:1;
+      margin-bottom:8px;
+    }
+    .card .kpi small{font-size:18px;color:var(--ink-2);margin-left:4px;}
+    .card .label{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;}
+    .card .change{font-size:13px;color:var(--ink-3);}
+    .card .change b{color:var(--ink);font-weight:700;}
+
+    /* Lists */
+    ul.clean{list-style:none;margin:18px 0;padding:0;}
+    ul.clean li{
+      position:relative;padding-left:22px;margin-bottom:12px;
+      font-size:15px;color:var(--ink-2);line-height:1.7;
+    }
+    ul.clean li::before{
+      content:"";position:absolute;left:0;top:10px;width:8px;height:8px;
+      border-radius:50%;background:var(--brand);
+    }
+
+    /* Figures */
+    figure{margin:32px 0;}
+    figure img{
+      width:100%;border-radius:14px;
+      border:1px solid var(--line);box-shadow:var(--shadow);background:#fff;
+    }
+    figcaption{
+      margin-top:14px;font-size:14px;color:var(--ink-3);line-height:1.7;
+    }
+    figcaption strong{color:var(--ink);font-weight:700;}
+
+    /* Quote / highlight */
+    .highlight{
+      background:var(--brand-3);border-left:4px solid var(--brand);
+      border-radius:0 14px 14px 0;padding:20px 24px;margin:28px 0;
+      font-size:16px;color:var(--ink-2);line-height:1.8;
+    }
+    .highlight strong{color:var(--ink);}
+
+    /* Insight grid */
+    .insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:28px 0;}
+    .insight{
+      background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;
+    }
+    .insight .tag{font-size:12px;font-weight:700;color:var(--brand-dark);margin-bottom:8px;}
+    .insight .title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px;}
+    .insight p{font-size:14px;color:var(--ink-2);line-height:1.7;}
+
+    /* Two column */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
+    @media (max-width:780px){.two-col{grid-template-columns:1fr;}}
+
+    /* Footer */
+    footer{
+      max-width:1100px;margin:0 auto;padding:40px 24px 80px;
+      text-align:center;font-size:13px;color:var(--ink-3);
+    }
+
+    @media (max-width:640px){
+      h1{font-size:34px;}
+      h2{font-size:24px;}
+      .hero{padding:48px 20px 40px;}
+      section{padding:44px 20px;}
+    }
+  </style>
+<link rel="stylesheet" href="../arrow-motif.css">
+<link rel="stylesheet" href="../case-navigation.css">
+<script src="../case-navigation.js" defer></script>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-title" href="../index.html#meituan-membership" aria-label="返回作品集的美团会员改版项目"><span class="three-square-mark arrow-left" aria-hidden="true"></span> 美团会员成长中心 <span>V3.0</span></a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow"><i></i>2023 · MEMBER HUB V3.0</div>
+    <h1>美团会员成长中心<span class="gr">改版</span></h1>
+    <p class="sub">
+      在平台与业务资源尚未完全整合、平台仅具备流量优势的背景下，通过重构会员成长中心的信息架构与视觉感知，让平台会员体系“活起来”。
+    </p>
+    <div class="meta">
+      <span class="role">我的角色：项目主R</span>
+      <span>交互方案设计</span>
+      <span>视觉落地推动</span>
+      <span>上线效果跟进</span>
+    </div>
+  </header>
+
+  <div class="case-layout membership-case-layout">
+<nav style="--chapter-rail-height: 236px" class="chapters" aria-label="项目章节">
+        <a href="#overview"><span class="chapter-label">项目概述</span></a>
+        <a href="#approach"><span class="chapter-label">设计路径</span></a>
+        <a href="#insight"><span class="chapter-label">问题洞察</span></a>
+        <a href="#design"><span class="chapter-label">方案设计</span></a>
+        <a href="#summary"><span class="chapter-label">认知总结</span></a>
+</nav>
+  <main>
+  <section id="overview">
+    <div class="sec-head">
+      <div class="sec-num">01 / 项目概述</div>
+      <h2>关键指标显著提升</h2>
+      <p class="sec-desc">项目上线后，核心指标均获得正向提升，过程与结果均获产品负责人及协同团队高度认可，同时进一步提升了设计团队的影响力。</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="kpi">+9<small>pp</small></div>
+        <div class="label">页面点击转化率</div>
+        <div class="change"><b>70.5%</b> → <b>79.5%</b></div>
+      </div>
+      <div class="card">
+        <div class="kpi">+7.5<small>pp</small></div>
+        <div class="label">权益领取率</div>
+        <div class="change"><b>45.7%</b> → <b>53.2%</b></div>
+      </div>
+      <div class="card">
+        <div class="kpi">+5.4<small>pp</small></div>
+        <div class="label">任务参与率</div>
+        <div class="change"><b>51.4%</b> → <b>56.8%</b></div>
+      </div>
+    </div>
+
+    <figure>
+      <img src="assets/page_01.png" alt="项目核心数据指标" />
+      <figcaption>改版上线后的核心数据表现：页面点击转化率、权益领取率、任务参与率均实现明显提升。</figcaption>
+    </figure>
+
+    <h3>背景与迭代历程</h3>
+    <p class="sec-desc">美团会员建立初期，面临平台与业务资源未整合、各业务自有会员体系并存、平台只有流量优势的困境。本次改版围绕“如何让平台会员活下去”这一问题，对成长中心进行了三代演进：</p>
+    <ul class="clean">
+      <li><strong>V1.0 任务主线：</strong>以游戏化牵引用户成长。</li>
+      <li><strong>V2.0 权益与任务融合：</strong>采用“先权益后任务”的布局。</li>
+      <li><strong>V3.0 权益与任务再融合：</strong>进一步强化认知、提升转化，构建“等级卡片—权益模块—任务模块”的清晰关系。</li>
+    </ul>
+
+    <figure>
+      <img src="assets/page_02.png" alt="会员成长中心迭代历程" />
+      <figcaption>从 V1.0 到 V3.0，会员成长中心经历了“游戏化任务 → 权益任务融合 → 强化认知转化”的演进。</figcaption>
+    </figure>
+
+    <figure>
+      <img src="assets/page_00.png" alt="项目封面与最终界面" />
+      <figcaption>项目封面与 V3.0 最终界面概览：等级、权益、任务三大模块的关系被重新梳理。</figcaption>
+    </figure>
+  </section>
+
+  <section id="approach">
+    <div class="sec-head">
+      <div class="sec-num">02 / 项目思路</div>
+      <h2>从洞察到方案再到验证</h2>
+      <p class="sec-desc">整体工作按照“问题洞察 → 方案设计 → 数据验证及总结”三阶段推进，确保设计决策有据可依、可追踪、可复盘。</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="label" style="font-size:18px;color:var(--brand-dark);margin-bottom:12px;">1. 问题洞察</div>
+        <p style="font-size:14px;color:var(--ink-2);line-height:1.7;">数据分析 · 用户反馈分析 · 设计走查及问题总结</p>
+      </div>
+      <div class="card">
+        <div class="label" style="font-size:18px;color:var(--brand-dark);margin-bottom:12px;">2. 方案设计</div>
+        <p style="font-size:14px;color:var(--ink-2);line-height:1.7;">布局优化 · 特权感强化 · 信息精简及优化</p>
+      </div>
+      <div class="card">
+        <div class="label" style="font-size:18px;color:var(--brand-dark);margin-bottom:12px;">3. 数据验证及总结</div>
+        <p style="font-size:14px;color:var(--ink-2);line-height:1.7;">数据分析 · 假设经验沉淀</p>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/page_03.png" alt="项目三阶段思路" />
+      <figcaption>项目整体思路：先通过数据与用户反馈定位问题，再针对性设计，最后以数据验证并沉淀经验。</figcaption>
+    </figure>
+  </section>
+
+  <section id="insight">
+    <div class="sec-head">
+      <div class="sec-num">03 / 问题洞察</div>
+      <h2>数据、反馈与走查交叉验证</h2>
+      <p class="sec-desc">通过数据分析、用户反馈与体验走查三条路径，定位到“布局不合理、信息难理解、会员感知弱”三大核心问题。</p>
+    </div>
+
+    <h3>数据分析：找到注意力黑洞与转化断点</h3>
+    <div class="insight-grid">
+      <div class="insight">
+        <div class="tag">卡片</div>
+        <div class="title">曝光区点击偏低，缺少即时反馈</div>
+        <p>卡片占页面 1/4 曝光区，点击率仅 12.8%（行业一般 20% 左右）。等级、成长值、成就进度偏长期结果型展示，更新感知弱，下一步引导缺失。</p>
+      </div>
+      <div class="insight">
+        <div class="tag">任务 & 权益</div>
+        <div class="title">用户核心动机是做任务</div>
+        <p>签到 63.9%、任务 51.5%、权益 21.6%、券包 13.6%。用户进入的核心动机是做任务，权益模块成为“注意力黑洞”。</p>
+      </div>
+      <div class="insight">
+        <div class="tag">权益</div>
+        <div class="title">转化近 100%，问题在于曝光</div>
+        <p>权益点击率 21.6%，领取量 21.2%，转化近 100%。说明“来的人都领了但只有 2 成”，问题在曝光而非转化。</p>
+      </div>
+      <div class="insight">
+        <div class="tag">券包</div>
+        <div class="title">路径独立，吸引力不足</div>
+        <p>点击仅 13.6%，仅 1 成人转化。券包模块与权益模块路径独立，未形成流量承接，是需要重点考虑定位的模块。</p>
+      </div>
+      <div class="insight">
+        <div class="tag">周奖励</div>
+        <div class="title">规则黑盒导致领取流失</div>
+        <p>点击率 35%，但 7 成用户点进来没领奖励。可能与用户不知道日常交易在攒进度或门槛过高有关。</p>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/page_04.png" alt="数据分析页面" />
+      <figcaption>数据分析页：通过模块点击率与领取量，定位页面注意力分布与转化断点。</figcaption>
+    </figure>
+
+    <h3>用户反馈分析：四类核心痛点</h3>
+    <div class="cards">
+      <div class="card">
+        <div class="label">会员特权感知弱</div>
+        <p style="font-size:14px;color:var(--ink-2);">升等级价值无差别；会员等级专属感弱。</p>
+      </div>
+      <div class="card">
+        <div class="label">会员规则不理解</div>
+        <p style="font-size:14px;color:var(--ink-2);">不清楚成长值如何获得；等级、成就勋章、任务、消费之间的关系模糊。</p>
+      </div>
+      <div class="card">
+        <div class="label">权益没吸引力</div>
+        <p style="font-size:14px;color:var(--ink-2);">会员权益类型少、优惠力度不大，感觉不够优惠。</p>
+      </div>
+      <div class="card">
+        <div class="label">页面信息复杂</div>
+        <p style="font-size:14px;color:var(--ink-2);">元素内容过多、信息过载；两个“150 元券包”关系不理解。</p>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/page_06.png" alt="用户反馈分析" />
+      <figcaption>用户反馈分析：归纳为“特权感知弱、规则不理解、权益没吸引力、页面信息复杂”四类问题。</figcaption>
+    </figure>
+
+    <h3>体验走查：信息、视觉、交互三层问题</h3>
+    <ul class="clean">
+      <li><strong>信息层：</strong>关键信息缺失、关系歧义、层级不清晰。</li>
+      <li><strong>视觉层：</strong>会员专属感弱、样式复杂、颜色杂乱。</li>
+      <li><strong>交互层：</strong>流程不连贯、逻辑与认知不符、操作不便捷。</li>
+    </ul>
+    <figure>
+      <img src="assets/page_07.png" alt="体验走查表" />
+      <figcaption>体验走查：围绕会员卡、权益模块、任务模块、权益详情四大模块，逐条拆解信息、视觉、交互问题。</figcaption>
+    </figure>
+
+    <h3>问题总结 & 设计目标</h3>
+    <div class="two-col">
+      <div>
+        <h3 style="margin-top:0;">问题汇总</h3>
+        <ul class="clean">
+          <li><strong>页面布局不合理：</strong>权益模块拓展性差、任务路径深、等级成长关系不清晰。</li>
+          <li><strong>信息难理解：</strong>信息多、层级复杂、重点不突出、排版混乱。</li>
+          <li><strong>会员感知弱：</strong>等级专属感弱、视觉风格陈旧、颜色无规律。</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:0;">设计目标</h3>
+        <ul class="clean">
+          <li><strong>优化布局</strong>，提升页面扩展性。</li>
+          <li><strong>简化信息表达</strong>，提升获取效率。</li>
+          <li><strong>强化整体品质感</strong>，提升价值感知。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight">
+      <strong>核心目标：</strong>打造更具价值和体验感的会员成长中心，让用户更愿意来、喜欢用。
+    </div>
+    <figure>
+      <img src="assets/page_08.png" alt="问题总结与设计目标" />
+      <figcaption>问题总结 & 设计目标：将零散问题归纳为“布局、信息、感知”三大维度，并对应设定设计目标。</figcaption>
+    </figure>
+  </section>
+
+  <section id="design">
+    <div class="sec-head">
+      <div class="sec-num">04 / 方案设计</div>
+      <h2>布局、感知与信息层级的系统重构</h2>
+      <p class="sec-desc">基于问题洞察，从“布局优化、权益感知强化、信息层级精简、权益曝光提升”四个方向输出设计方案。</p>
+    </div>
+
+    <h3>布局优化：顺应用户动机，前置任务模块</h3>
+    <p class="sec-desc">核心思路：顺应用户“做任务”的核心动机，前置任务模块，利用用户剩余注意力进行权益曝光和转化。</p>
+    <ul class="clean">
+      <li><strong>布局问题：</strong>权益模块是注意力黑洞且拓展性差。</li>
+      <li><strong>优化思路 1：</strong>调整权益与任务优先级，最终采用“强化任务”方案。</li>
+      <li><strong>优化思路 2：</strong>将权益与任务空间分层，探索会员卡、关键任务、专属权益、任务中心的不同组合方式。</li>
+    </ul>
+    <figure>
+      <img src="assets/page_09.png" alt="布局优化方案" />
+      <figcaption>布局优化：通过调整权益与任务的优先级及空间分层，解决注意力分配与模块拓展性问题。</figcaption>
+    </figure>
+
+    <h3>权益感知强化：让等级特权被看见</h3>
+    <p class="sec-desc">通过前置任务模块并添加成长值动效，增强任务与等级的关联；将特权嵌入等级卡，增强价值感知；拆分权益模块至底部，优化拓展性。</p>
+    <ul class="clean">
+      <li><strong>卡片设计：</strong>强化等级权益专属感知，突出不同等级的差异化质感。</li>
+      <li><strong>动态反馈：</strong>增加成长值动效等动态、短期反馈，让成长过程更可感知。</li>
+    </ul>
+    <figure>
+      <img src="assets/page_10.png" alt="权益感知强化" />
+      <figcaption>权益感知强化：等级卡片设计突出专属感，同时通过成长值动效增加即时反馈。</figcaption>
+    </figure>
+
+    <h3>信息层级精简：降低认知负荷</h3>
+    <p class="sec-desc">任务模块是用户核心行为区，信息层级与操作引导直接影响转化效率。</p>
+    <ul class="clean">
+      <li><strong>精简信息及层级：</strong>区分背景层、容器层、信息层，让信息结构更清晰。</li>
+      <li><strong>规则清晰透传：</strong>让签到、成长值获取等规则一目了然。</li>
+      <li><strong>强化操作引导：</strong>通过按钮状态与视觉层级，降低用户操作成本。</li>
+    </ul>
+    <figure>
+      <img src="assets/page_11.png" alt="信息层级精简" />
+      <figcaption>信息层级精简：对任务模块进行信息分层、规则透传与操作引导强化。</figcaption>
+    </figure>
+
+    <h3>提升权益曝光及吸引力</h3>
+    <p class="sec-desc">在强化等级特权感知的同时，通过外露更多权益类型、突出等级差异，提升权益模块的整体吸引力。</p>
+    <ul class="clean">
+      <li><strong>突出权益等级差异：</strong>不同等级展示不同权益内容，强化“升级有价值”。</li>
+      <li><strong>外露多种权益：</strong>扩展权益外显类型，提升用户对权益丰富度的感知。</li>
+    </ul>
+    <figure>
+      <img src="assets/page_12.png" alt="提升权益曝光及吸引力" />
+      <figcaption>提升权益曝光及吸引力：通过等级差异外显与权益类型丰富化，增强权益模块吸引力。</figcaption>
+    </figure>
+  </section>
+
+  <section id="summary">
+    <div class="sec-head">
+      <div class="sec-num">05 / 认知总结</div>
+      <h2>沉淀可复用的设计认知</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="label" style="font-size:18px;color:var(--brand-dark);margin-bottom:12px;">身份认同 > 物质刺激</div>
+        <p style="font-size:14px;color:var(--ink-2);line-height:1.8;">
+          数据支撑：任务权益领取量高（56%）但核销极低（7%）；等级特权领取量低（11%）但核销率超 13%。用户对等级特权的核销意愿远高于任务优惠券，<strong>身份感比利益感更具粘性</strong>。
+        </p>
+        <p style="font-size:14px;color:var(--ink-2);line-height:1.8;margin-top:10px;">
+          设计指引：砍掉无效的利益诱导，强化等级身份、专属感和社会认同。
+        </p>
+      </div>
+      <div class="card">
+        <div class="label" style="font-size:18px;color:var(--brand-dark);margin-bottom:12px;">转化效率 = 清晰路径 × 精准时机</div>
+        <p style="font-size:14px;color:var(--ink-2);line-height:1.8;">
+          <strong>路径</strong>解决“看见并走顺”的问题，确保用户不迷失；<strong>时机</strong>解决“愿意且愉悦”的问题，在用户心理防线最低、动机最强的时刻精准触发。二者组合才能将转化阻力降至最低，实现真正的“顺势转化”。
+        </p>
+      </div>
+      <div class="card">
+        <div class="label" style="font-size:18px;color:var(--brand-dark);margin-bottom:12px;">不足与下一步</div>
+        <p style="font-size:14px;color:var(--ink-2);line-height:1.8;">
+          券包位置虽整体数据不错，但券包模块仍有持续优化空间。下一步计划提升券包在首屏的曝光，进一步推动转化。
+        </p>
+      </div>
+    </div>
+
+    <figure>
+      <img src="assets/page_13.png" alt="认知总结" />
+      <figcaption>认知总结：从数据与实践中提炼出“身份认同大于物质刺激”“转化效率 = 清晰路径 × 精准时机”两条核心认知。</figcaption>
+    </figure>
+  </section>
+
+  </main>
+  </div>
+  <footer>
+    <p>美团会员成长中心 V3.0 改版 · 项目文档</p>
+  </footer>
+
+</body>
+</html>

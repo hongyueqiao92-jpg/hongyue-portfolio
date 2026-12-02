@@ -26,7 +26,7 @@
   let ticking = false;
   function updateNav() {
     const marker = innerHeight * 0.4;
-    const current = about.getBoundingClientRect().top <= marker ? 'about' : work.getBoundingClientRect().top <= marker ? 'work' : '';
+    const current = work.getBoundingClientRect().top <= marker ? 'work' : about.getBoundingClientRect().top <= marker ? 'about' : '';
     links.forEach(link => current === link.dataset.nav ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
     ticking = false;
   }
@@ -54,4 +54,119 @@
     details.addEventListener('toggle', () => { if (!animation) target = details.open; });
     reduced.addEventListener('change', () => { if (animation && reduced.matches) { animation.cancel(); animation = null; details.open = target; } });
   });
+})();
+
+(() => {
+  const section = document.querySelector('[data-expertise]');
+  if (!section) return;
+  const descriptions = {
+    ai: ['AI', '围绕 AI 能力边界设计过程反馈、结果检查与人工控制。', 'UP Agent', 'up-agent/index.html'],
+    education: ['Education', '从儿童的学习任务与师生的不同需求出发，梳理教育产品场景。', 'Education Design', 'education/index.html'],
+    product: ['Product Experience', '把电商、教育与企业数据产品中的复杂任务组织成可操作的流程。', 'Persona 国际版', 'persona/index.html'],
+    'ai education': ['AI × Education', '探索 AI 如何支持教育研究与学习场景中的具体任务。', 'Next I Do', 'nextedu/index.html'],
+    'ai product': ['AI × Product Experience', '设计人机协作，让用户能理解生成过程、检查规则并决定是否提交。', 'UP Agent', 'up-agent/index.html'],
+    'education product': ['Education × Product Experience', '将课堂上的个别沟通需求转化为可操作的私聊与提醒体验。', '好未来 TAL', 'tal/index.html'],
+    'ai education product': ['AI × Education × Product Experience', '将教育需求、AI 能力与产品体验设计结合，让学习任务更容易理解和完成。', 'Education Design', 'education/index.html'],
+  };
+  const map = section.querySelector('.expertise-map');
+  const svg = map.querySelector('svg');
+  const domains = [...svg.querySelectorAll('[data-domain]')];
+  const controls = [...map.querySelectorAll('[data-region]')];
+  const card = section.querySelector('#expertise-card');
+  const heading = card.querySelector('h2');
+  const description = card.querySelector('p');
+  const link = card.querySelector('a');
+  let displayed;
+  let closeTimer;
+
+  function highlight(key) {
+    const activeDomains = key.split(' ');
+    domains.forEach(circle => circle.classList.toggle('is-active', activeDomains.includes(circle.dataset.domain)));
+    controls.forEach(button => {
+      const active = button.dataset.region === key;
+      button.classList.toggle('is-preview', active);
+      button.setAttribute('aria-expanded', String(active));
+    });
+  }
+
+  function show(key, x, y) {
+    clearTimeout(closeTimer);
+    if (key === displayed) return;
+    displayed = key;
+    const [title, sentence, label, href] = descriptions[key];
+    heading.textContent = title;
+    description.textContent = sentence;
+    link.textContent = label;
+    link.setAttribute('href', href);
+    card.hidden = false;
+    card.style.left = `${Math.max(12, Math.min(x, window.innerWidth - card.offsetWidth - 12))}px`;
+    const below = y + 10;
+    const top = below + card.offsetHeight <= window.innerHeight - 12 ? below : y - card.offsetHeight - 10;
+    card.style.top = `${Math.max(12, top)}px`;
+    highlight(key);
+  }
+
+  function hide() {
+    clearTimeout(closeTimer);
+    if (card.hidden) return;
+    card.hidden = true;
+    displayed = undefined;
+    highlight('');
+  }
+
+  function scheduleHide() {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      if (!card.contains(document.activeElement)) hide();
+    }, 250);
+  }
+
+  function regionAt(event) {
+    const bounds = svg.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) * 460 / bounds.width;
+    const y = (event.clientY - bounds.top) * 370 / bounds.height;
+    return domains.filter(circle => {
+      const dx = x - Number(circle.getAttribute('cx'));
+      const dy = y - Number(circle.getAttribute('cy'));
+      return dx * dx + dy * dy <= Number(circle.getAttribute('r')) ** 2;
+    }).map(circle => circle.dataset.domain).join(' ');
+  }
+
+  map.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    const control = event.target.closest('[data-region]');
+    const key = control ? control.dataset.region : regionAt(event);
+    if (key) show(key, event.clientX, event.clientY);
+    else scheduleHide();
+  });
+
+  map.addEventListener('click', event => {
+    const control = event.target.closest('[data-region]');
+    const key = control ? control.dataset.region : regionAt(event);
+    if (!key) return;
+    if (control && event.detail === 0) {
+      const bounds = control.getBoundingClientRect();
+      show(key, bounds.left, bounds.bottom);
+      link.focus({ preventScroll: true });
+    } else {
+      show(key, event.clientX, event.clientY);
+    }
+  });
+
+  map.addEventListener('pointerleave', scheduleHide);
+  card.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+  card.addEventListener('pointerleave', scheduleHide);
+  card.addEventListener('focusout', scheduleHide);
+  document.addEventListener('pointerdown', event => {
+    if (!section.contains(event.target)) hide();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || card.hidden) return;
+    if (card.contains(document.activeElement)) {
+      controls.find(button => button.dataset.region === displayed)?.focus({ preventScroll: true });
+    }
+    hide();
+  });
+  window.addEventListener('scroll', hide, { passive: true });
+  window.addEventListener('resize', hide);
 })();

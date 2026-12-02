@@ -1,0 +1,65 @@
+@media (min-width: 701px) {
+  .case-layout {
+    display: grid;
+    grid-template-columns: 136px minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 48px);
+    align-items: start;
+  }
+  .case-layout > .chapters {
+    position: sticky;
+    z-index: 3;
+    margin: 0;
+    padding: 8px 0;
+    background: transparent;
+    top: max(16px, calc((100dvh - var(--chapter-rail-height, 368px)) / 2));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    border-bottom: 0;
+  }
+  .case-layout .chapters a {
+    display: grid;
+    justify-items: start;
+    gap: 0;
+    min-height: 44px;
+    height: 44px;
+    align-items: center;
+    align-content: center;
+    padding: 0;
+    background: transparent;
+    text-decoration: none;
+    border-bottom: 0;
+  }
+  .case-layout .chapters a::before,
+  .case-layout .chapters .chapter-label { grid-area: 1 / 1; }
+  .case-layout .chapters a::before {
+    content: "";
+    width: 26px;
+    height: 8px;
+    background:
+      linear-gradient(var(--ink), var(--ink)) left 0 top / 4px 4px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) left 4px bottom / 4px 4px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) right bottom / 16px 4px no-repeat;
+  }
+  .case-layout .chapters .chapter-label {
+    color: var(--ink);
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .case-layout .chapters a:is([aria-current], [aria-selected="true"], :hover, :focus-visible)::before { opacity: 0; }
+  .case-layout .chapters a:is([aria-current], [aria-selected="true"], :hover, :focus-visible) .chapter-label { opacity: 1; }
+  .case-layout .education-tabs a[aria-selected="true"] { background: transparent; }
+  .case-layout .education-tabs .chapter-label > span { display: block; }
+  .case-layout .chapter { scroll-margin-top: 24px; }
+}
+
+.membership-case-layout { max-width: 1320px; margin-inline: auto; padding-inline: 24px; }
+.membership-case-layout > .chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 8px; }
+.membership-case-layout > .chapters a { min-height: 44px; align-content: center; color: var(--ink); }
+.membership-case-layout section[id] { scroll-margin-top: 60px; }
+@media (min-width: 701px) {
+  .membership-case-layout > .chapters { grid-template-columns: minmax(0, 1fr); }
+}
