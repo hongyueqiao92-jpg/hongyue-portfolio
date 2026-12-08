@@ -14,3 +14,22 @@
 .three-square-mark.arrow-down { rotate: 90deg; }
 .three-square-mark.arrow-up-right { rotate: -45deg; }
 .three-square-mark.arrow-down-right { rotate: 45deg; }
+
+.detail-home-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.detail-home-link:hover,
+.detail-home-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

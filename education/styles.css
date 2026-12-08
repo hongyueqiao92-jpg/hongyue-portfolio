@@ -242,3 +242,27 @@
   .education-tal-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .education-chapter .text-link { gap: 8px; }
+
+.consulting-overview { display: grid; gap: 16px; }
+.consulting-context { margin: 0; padding: 12px 16px; border-radius: 8px; background: var(--soft); }
+.consulting-context > div { padding-block: 6px; }
+.consulting-context dt { font-size: 13px; color: var(--muted); }
+.consulting-context dd { margin: 2px 0 0; font-weight: 600; }
+.consulting-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
+.consulting-flow li { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.consulting-flow li + li::before { content: "→"; color: var(--muted); }
+.consulting-flow a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; border-radius: 999px; background: var(--soft); }
+.consulting-flow a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.consulting-flow-compact li { font-weight: 600; }
+.consulting-practice { display: grid; gap: 12px; margin-top: 20px; }
+.consulting-practice > section { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
+.consulting-practice h3 { margin-top: 0; }
+.consulting-practice p { line-height: 1.65; color: var(--muted); }
+.consulting-practice [id] { scroll-margin-top: 24px; }
+
+@media (min-width: 1000px) {
+  .consulting-overview { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+}
+@media (min-width: 1200px) {
+  .consulting-practice { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

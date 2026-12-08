@@ -162,16 +162,21 @@
 <link rel="stylesheet" href="../arrow-motif.css">
 <link rel="stylesheet" href="../case-navigation.css">
 <script src="../case-navigation.js" defer></script>
+<link rel="stylesheet" href="../project-format.css">
+<script src="../project-format.js" defer></script>
 </head>
 <body>
 
   <nav class="nav">
     <div class="nav-inner">
-      <a class="nav-title" href="../index.html#meituan-membership" aria-label="返回作品集的美团会员改版项目"><span class="three-square-mark arrow-left" aria-hidden="true"></span> 美团会员成长中心 <span>V3.0</span></a>
+      <div class="project-format-actions"><a class="detail-home-link" href="../index.html"><span class="three-square-mark arrow-left" aria-hidden="true"></span>回首页</a><div class="project-format-switch" role="group" aria-label="项目展示版本" hidden>
+  <button type="button" data-format="html" aria-pressed="true">HTML 版</button>
+  <button type="button" data-format="pdf" aria-pressed="false" aria-controls="project-pdf">PDF 版</button>
+</div></div>
     </div>
   </nav>
 
-  <header class="hero">
+  <header class="hero" data-project-html>
     <div class="eyebrow"><i></i>2023 · MEMBER HUB V3.0</div>
     <h1>美团会员成长中心<span class="gr">改版</span></h1>
     <p class="sub">
@@ -185,7 +190,7 @@
     </div>
   </header>
 
-  <div class="case-layout membership-case-layout">
+  <div class="case-layout membership-case-layout" data-project-html>
 <nav style="--chapter-rail-height: 236px" class="chapters" aria-label="项目章节">
         <a href="#overview"><span class="chapter-label">项目概述</span></a>
         <a href="#approach"><span class="chapter-label">设计路径</span></a>
@@ -464,7 +469,27 @@
 
   </main>
   </div>
-  <footer>
+  <section class="project-pdf-view" id="project-pdf" aria-label="美团会员改版 PDF 版" hidden>
+  <p><a href="../assets/meituan-membership.pdf" target="_blank" rel="noopener">在新标签页打开 PDF <span class="three-square-mark arrow-up-right" aria-hidden="true"></span></a></p>
+  <div class="project-pdf-pages"></div>
+  <template>
+      <img src="../assets/meituan-membership-pdf/page-01.jpg" alt="美团会员改版 PDF 第 1 页" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="../assets/meituan-membership-pdf/page-02.jpg" alt="美团会员改版 PDF 第 2 页" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="../assets/meituan-membership-pdf/page-03.jpg" alt="美团会员改版 PDF 第 3 页" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="../assets/meituan-membership-pdf/page-04.jpg" alt="美团会员改版 PDF 第 4 页" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="../assets/meituan-membership-pdf/page-05.jpg" alt="美团会员改版 PDF 第 5 页" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="../assets/meituan-membership-pdf/page-06.jpg" alt="美团会员改版 PDF 第 6 页" width="480" height="1600" loading="lazy" decoding="async">
+      <img src="../assets/meituan-membership-pdf/page-07.jpg" alt="美团会员改版 PDF 第 7 页" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="../assets/meituan-membership-pdf/page-08.jpg" alt="美团会员改版 PDF 第 8 页" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="../assets/meituan-membership-pdf/page-09.jpg" alt="美团会员改版 PDF 第 9 页" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="../assets/meituan-membership-pdf/page-10.jpg" alt="美团会员改版 PDF 第 10 页" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="../assets/meituan-membership-pdf/page-11.jpg" alt="美团会员改版 PDF 第 11 页" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="../assets/meituan-membership-pdf/page-12.jpg" alt="美团会员改版 PDF 第 12 页" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="../assets/meituan-membership-pdf/page-13.jpg" alt="美团会员改版 PDF 第 13 页" width="1600" height="900" loading="lazy" decoding="async">
+      <img src="../assets/meituan-membership-pdf/page-14.jpg" alt="美团会员改版 PDF 第 14 页" width="1600" height="900" loading="lazy" decoding="async">
+  </template>
+</section>
+<footer>
     <p>美团会员成长中心 V3.0 改版 · 项目文档</p>
   </footer>
 

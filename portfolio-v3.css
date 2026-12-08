@@ -166,3 +166,37 @@ a.project-title-link:is(:hover, :focus-visible) { color: var(--ink); border-bott
 @media (max-width: 640px) {
   .article-row { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 12px; padding: 22px 16px; }
 }
+
+.logo-avatar {
+  position: relative;
+  flex: 0 0 24px;
+  height: 24px;
+  margin-right: 8px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.logo-avatar::before,
+.logo-avatar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: currentColor;
+}
+
+.logo-avatar::before {
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.logo-avatar::after {
+  top: 14px;
+  width: 15px;
+  height: 12px;
+  border-radius: 50% 50% 0 0;
+}
