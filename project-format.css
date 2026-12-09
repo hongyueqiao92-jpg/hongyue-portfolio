@@ -8,9 +8,9 @@
   display: flex;
   gap: 2px;
   padding: 3px;
-  border: 1px solid var(--line, #e5e5e5);
+  border: 1px solid #e5e5e5;
   border-radius: 8px;
-  background: #fafcfe;
+  background: #fff;
 }
 .project-format-switch button {
   min-height: 32px;
@@ -18,15 +18,14 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: #454b55;
+  color: #191919;
   font: inherit;
   font-size: 12px;
   white-space: nowrap;
   cursor: pointer;
 }
 .project-format-switch button[aria-pressed="true"] {
-  background: #f0f6fc;
-  color: #28599d;
+  background: #f1f1f1;
   font-weight: 600;
 }
 [data-project-html][hidden], .project-pdf-view[hidden] { display: none; }

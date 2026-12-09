@@ -63,3 +63,19 @@
 @media (min-width: 701px) {
   .membership-case-layout > .chapters { grid-template-columns: minmax(0, 1fr); }
 }
+
+:is(#pdf-view, .project-pdf-view) > .pdf-open-row {
+  text-align: end;
+}
+
+:is(#pdf-view, .project-pdf-view) > .pdf-open-row > a {
+  color: #666;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+:is(#pdf-view, .project-pdf-view) > .pdf-open-row > a:is(:hover, :focus-visible) {
+  color: var(--ink, #191919);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

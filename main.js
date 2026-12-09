@@ -69,6 +69,17 @@
     'ai education product': ['AI × Education × Product Experience', '将教育需求、AI 能力与产品体验设计结合，让学习任务更容易理解和完成。', 'Education Design', 'education/index.html'],
   };
   const map = section.querySelector('.expertise-map');
+  if ('IntersectionObserver' in window) {
+    const entryObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      map.classList.add('is-entering');
+      entryObserver.disconnect();
+    }, { threshold: 0.2 });
+    entryObserver.observe(map);
+  } else {
+    map.classList.add('is-entering');
+  }
+
   const svg = map.querySelector('svg');
   const domains = [...svg.querySelectorAll('[data-domain]')];
   const controls = [...map.querySelectorAll('[data-region]')];
@@ -169,4 +180,38 @@
   });
   window.addEventListener('scroll', hide, { passive: true });
   window.addEventListener('resize', hide);
+})();
+
+(() => {
+  const hero = document.querySelector('#about.hero');
+  const scene = hero.querySelector('.hero-scene');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const pointer = matchMedia('(min-width: 801px) and (hover: hover) and (pointer: fine)');
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+
+  function move() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      scene.style.setProperty('--hero-x', `${x}px`);
+      scene.style.setProperty('--hero-y', `${y}px`);
+      frame = 0;
+    });
+  }
+
+  function reset() {
+    x = y = 0;
+    move();
+  }
+
+  reduced.addEventListener('change', reset);
+  pointer.addEventListener('change', reset);
+  hero.addEventListener('pointermove', (event) => {
+    if (reduced.matches || !pointer.matches || event.pointerType !== 'mouse') return;
+    x = (event.clientX / innerWidth - 0.5) * 32;
+    y = (event.clientY / innerHeight - 0.5) * 24;
+    move();
+  }, { passive: true });
+  hero.addEventListener('pointerleave', reset);
 })();
