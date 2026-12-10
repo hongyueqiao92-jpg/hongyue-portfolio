@@ -133,12 +133,15 @@
   }
 
   function regionAt(event) {
-    const bounds = svg.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) * 460 / bounds.width;
-    const y = (event.clientY - bounds.top) * 370 / bounds.height;
+    const pointer = svg.createSVGPoint();
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
     return domains.filter(circle => {
-      const dx = x - Number(circle.getAttribute('cx'));
-      const dy = y - Number(circle.getAttribute('cy'));
+      const matrix = circle.getScreenCTM();
+      if (!matrix) return false;
+      const point = pointer.matrixTransform(matrix.inverse());
+      const dx = point.x - Number(circle.getAttribute('cx'));
+      const dy = point.y - Number(circle.getAttribute('cy'));
       return dx * dx + dy * dy <= Number(circle.getAttribute('r')) ** 2;
     }).map(circle => circle.dataset.domain).join(' ');
   }

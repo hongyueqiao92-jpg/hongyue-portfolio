@@ -12,6 +12,16 @@ const pdfPages = pdfView.querySelector('.pdf-pages');
 const pdfTemplate = pdfView.querySelector('template');
 let htmlScroll = 0;
 
+function setFormat(showPdf) {
+  caseLayout.classList.toggle('is-pdf-view', showPdf);
+  pdfView.hidden = !showPdf;
+  formatButtons.forEach(item => item.setAttribute('aria-pressed', String((item.dataset.format === 'pdf') === showPdf)));
+
+  if (showPdf && !pdfPages.hasChildNodes()) pdfPages.append(pdfTemplate.content.cloneNode(true));
+}
+
+const initialTarget = document.getElementById(location.hash.slice(1));
+setFormat(!initialTarget?.closest('.chapter'));
 formatSwitch.hidden = false;
 formatSwitch.addEventListener('click', (event) => {
   const button = event.target.closest('button[data-format]');
@@ -19,11 +29,7 @@ formatSwitch.addEventListener('click', (event) => {
 
   const showPdf = button.dataset.format === 'pdf';
   if (showPdf) htmlScroll = window.scrollY;
-  caseLayout.classList.toggle('is-pdf-view', showPdf);
-  pdfView.hidden = !showPdf;
-  formatButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-
-  if (showPdf && !pdfPages.hasChildNodes()) pdfPages.append(pdfTemplate.content.cloneNode(true));
+  setFormat(showPdf);
   window.scrollTo({ top: showPdf ? 0 : htmlScroll, behavior: 'instant' });
   if (!showPdf) update();
 });
