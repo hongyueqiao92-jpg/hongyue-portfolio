@@ -12,17 +12,25 @@ const pdfPages = pdfView.querySelector('.pdf-pages');
 const pdfTemplate = pdfView.querySelector('template');
 let htmlScroll = 0;
 
+function updatePdfPosition() {
+  if (pdfView.hidden) return;
+  const top = pdfPages.getBoundingClientRect().top + window.scrollY;
+  pdfPages.style.setProperty('--pdf-pages-top', `${top}px`);
+}
+
 function setFormat(showPdf) {
   caseLayout.classList.toggle('is-pdf-view', showPdf);
   pdfView.hidden = !showPdf;
   formatButtons.forEach(item => item.setAttribute('aria-pressed', String((item.dataset.format === 'pdf') === showPdf)));
 
   if (showPdf && !pdfPages.hasChildNodes()) pdfPages.append(pdfTemplate.content.cloneNode(true));
+  updatePdfPosition();
 }
 
 const initialTarget = document.getElementById(location.hash.slice(1));
-setFormat(!initialTarget?.closest('.chapter'));
 formatSwitch.hidden = false;
+setFormat(!initialTarget?.closest('.chapter'));
+window.addEventListener('resize', updatePdfPosition);
 formatSwitch.addEventListener('click', (event) => {
   const button = event.target.closest('button[data-format]');
   if (!button || button.getAttribute('aria-pressed') === 'true') return;

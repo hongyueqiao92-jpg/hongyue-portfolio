@@ -79,3 +79,15 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+:is(#pdf-view .pdf-pages, .project-pdf-pages) {
+  --pdf-opening-height: max(160px, calc(100dvh - var(--pdf-pages-top, 0px)));
+  grid-template-rows: var(--pdf-opening-height);
+}
+
+:is(#pdf-view .pdf-pages, .project-pdf-pages) > img:first-child {
+  place-self: center;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(var(--pdf-opening-height) - 24px);
+}

@@ -684,8 +684,9 @@ body {
   background: #f1f1f1;
   font-weight: 600;
 }
+.case-layout.is-pdf-view { display: block; }
 .case-layout.is-pdf-view > #main > .chapter,
-.case-layout.is-pdf-view > .chapters > a[data-section] { display: none; }
+.case-layout.is-pdf-view > .chapters { display: none; }
 #pdf-view { min-width: 0; padding-block: 16px 32px; }
 #pdf-view p { margin-bottom: 12px; font-size: 14px; }
 #pdf-view .pdf-pages { display: grid; gap: 16px; }
