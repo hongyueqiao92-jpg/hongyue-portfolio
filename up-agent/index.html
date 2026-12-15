@@ -1,190 +1,184 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UP Agent · 从业务意图到可检查的人群方案</title><meta name="description" content="UP Agent 项目作品集：业务任务、研究判断、交互方案、技术边界与个人贡献。"><link rel="stylesheet" href="styles.css?v=pdf-center"><script src="app.js?v=pdf-center" defer></script><link rel="canonical" href="https://hongyueqiao92-jpg.github.io/hongyue-portfolio/up-agent/">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UP Agent · 人机协作专业思考</title><meta name="description" content="从业务洞察、AI 机制理解与体验重构三个角度，复盘 UP Agent 的人机协作设计。"><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script><link rel="canonical" href="https://hongyueqiao92-jpg.github.io/hongyue-portfolio/up-agent/">
 <meta property="og:url" content="https://hongyueqiao92-jpg.github.io/hongyue-portfolio/up-agent/">
 <link rel="stylesheet" href="../arrow-motif.css">
-<link rel="stylesheet" href="../case-navigation.css?v=pdf-center">
+<link rel="stylesheet" href="../case-navigation.css?v=1215b">
+<link rel="stylesheet" href="thinking.css">
 </head><body><a class="skip-link" href="#main">跳至正文</a><div class="shell" id="top"><header class="site-header"><div class="site-header-actions"><a class="detail-home-link" href="../index.html"><span class="three-square-mark arrow-left" aria-hidden="true"></span>回首页</a><div class="format-switch" role="group" aria-label="项目展示版本" hidden>
-  <button type="button" data-format="html" aria-pressed="true">HTML 版</button>
   <button type="button" data-format="pdf" aria-pressed="false">PDF 版</button>
-</div></div><span class="project-context">UP Agent · 营销运营的人群圈选辅助产品</span></header><div class="case-layout"><nav class="chapters" aria-label="项目章节"><a href="#ch01" data-section="ch01" aria-current="location"><span class="chapter-label"><span>01</span> 项目概览</span></a><a href="#ch02" data-section="ch02"><span class="chapter-label"><span>02</span> 业务场景</span></a><a href="#ch03" data-section="ch03"><span class="chapter-label"><span>03</span> 研究与问题</span></a><a href="#ch04" data-section="ch04"><span class="chapter-label"><span>04</span> 方向与目标</span></a><a href="#ch05" data-section="ch05"><span class="chapter-label"><span>05</span> 交互架构</span></a><a href="#ch06" data-section="ch06"><span class="chapter-label"><span>06</span> 设计决策</span></a><a href="#ch07" data-section="ch07"><span class="chapter-label"><span>07</span> 执行与约束</span></a><a href="#ch08" data-section="ch08"><span class="chapter-label"><span>08</span> 阶段演进</span></a><a href="#ch09" data-section="ch09"><span class="chapter-label"><span>09</span> AI Coding</span></a></nav><main id="main"><article class="chapter chapter-01" id="ch01" aria-labelledby="ch01-title">
-
-<p class="eyebrow">01 / 项目概览</p>
-<div class="cover-layout">
-<div class="cover-copy"><div class="cover-project">UP Agent</div><h1 id="ch01-title">把业务意图转成可执行、可检查的人群方案</h1><p class="cover-value">面向营销运营的智能圈选设计：让用户从业务目标开始，由系统组织规则与执行，人保留结果检查、修正与提交的决定权。</p></div>
-<figure class="cover-evidence">
-  <div class="cover-stack">
-    <a class="cover-screen" href="../assets/up-agent-step-output.jpg" aria-label="查看一期结果界面原图">
-      <img src="../assets/up-agent-step-output.jpg" alt="一期结果界面，左侧为圈选执行反馈，右侧为结构化人群结果" width="2878" height="1636" fetchpriority="high">
-    </a>
-    <a class="cover-detail" href="../assets/up-agent-card-release.png" aria-label="查看一期人群结果卡片原图">
-      <img src="../assets/up-agent-card-release.png" alt="一期人群结果卡片局部，显示人数、规则摘要与画像" width="1744" height="1810">
-    </a>
-  </div>
-  <figcaption class="figure-label">一期结果界面将执行反馈与结构化人群结果并排呈现，方便用户同时检查过程与产出。</figcaption>
+  <button type="button" data-format="html" aria-pressed="true">HTML 版</button>
+</div></div><span class="project-context">UP Agent · 营销运营的人群圈选辅助产品</span></header><div class="case-layout"><nav class="chapters" aria-label="HTML 专业思考篇章节">
+<a href="#ch01" data-section="ch01" aria-current="location"><span class="chapter-label"><span>01</span> 协作本质</span></a>
+<a href="#ch02" data-section="ch02"><span class="chapter-label"><span>02</span> 业务洞察</span></a>
+<a href="#ch03" data-section="ch03"><span class="chapter-label"><span>03</span> AI 机制</span></a>
+<a href="#ch04" data-section="ch04"><span class="chapter-label"><span>04</span> 范式重构</span></a>
+<a href="#ch05" data-section="ch05"><span class="chapter-label"><span>05</span> 价值验证</span></a>
+<a href="#ch06" data-section="ch06"><span class="chapter-label"><span>06</span> 竞品研究</span></a>
+<a href="#ch07" data-section="ch07"><span class="chapter-label"><span>07</span> 项目反思</span></a>
+</nav><main id="main">
+<div class="thinking">
+<article class="chapter" id="ch01" aria-labelledby="ch01-title">
+  <header class="thinking-intro">
+    <p class="thinking-kicker">UP Agent / 专业思考篇</p>
+    <h1>业务洞察 × AI 机制理解 × 体验重构</h1>
+    <p>以营销运营的人群圈选为例，追问三个设计问题：真正要解决什么，什么可交给 AI，什么必须由人判断。</p>
+  </header>
+  <p class="thinking-kicker">01 / 人机协作的本质</p>
+  <h2 id="ch01-title">设计对象从人与工具的交互，扩展到人与 AI 的协作关系</h2>
+  <p>以共同目标分配任务，再用角色、机制和交互把分工落实到体验。协作的质量取决于两方能力怎样组合，以及人能否在关键时刻看懂、纠正和接管。</p>
+  <figure class="thinking-diagram diagram-model">
+  <figcaption><span>核心图 01</span> 人机协作认知模型</figcaption>
+  <svg viewBox="0 0 480 342" role="img" aria-labelledby="model-title model-desc">
+    <title id="model-title">人机协作认知模型</title>
+    <desc id="model-desc">共同目标统领人和 AI 的双向协作。设计任务、角色、机制和交互，再用意图对齐、能力互补、过程可控、信任校准、持续适应五项标准评价。</desc>
+    <rect x="90" y="6" width="300" height="46" rx="8" class="blue"/><text x="240" y="35" class="strong">共同目标与任务价值</text><path d="M240 52L240 66" class="wire"/><path d="M122 66L358 66" class="wire"/><path d="M122 66L122 80" class="wire"/><path d="M358 66L358 80" class="wire"/><rect x="42" y="80" width="160" height="64" rx="8" class="panel"/><rect x="278" y="80" width="160" height="64" rx="8" class="violet"/><text x="122" y="105" class="strong">Human</text><text x="122" y="128" class="small">判断 · 修正 · 决策</text><text x="358" y="105" class="strong">AI Agent</text><text x="358" y="128" class="small">理解 · 规划 · 执行</text><text x="240" y="119" class="arrow">↔</text><path d="M122 144L122 156" class="wire"/><path d="M358 144L358 156" class="wire"/><path d="M122 156L358 156" class="wire"/><path d="M240 156L240 169" class="wire"/><rect x="16" y="169" width="448" height="75" rx="8" class="panel"/><text x="240" y="195" class="strong">设计对象 · 如何组织协作</text><text x="66" y="223" class="">任务</text><text x="182" y="223" class="">角色</text><text x="298" y="223" class="">机制</text><text x="414" y="223" class="">交互</text><path d="M240 244L240 261" class="wire"/><rect x="16" y="261" width="448" height="74" rx="8" class="evaluation"/><text x="240" y="289" class="strong">评价标准 · 协作是否有效</text><text x="64" y="316" class="small">意图对齐</text><text x="152" y="316" class="small">能力互补</text><text x="240" y="316" class="small">过程可控</text><text x="328" y="316" class="small">信任校准</text><text x="416" y="316" class="small">持续适应</text>
+  </svg>
 </figure>
-<div class="cover-meta"><div><span>项目阶段</span><p>一期已上线；二期为后续界面框架探索。</p></div><div><span>一期交付</span><p>目标输入 → 过程反馈 → 结果检查 → 人工提交</p></div><div><span>我的职责</span><p>用户访谈、交互与视觉设计、方案调整及前端 Coding 协作。</p></div></div>
-</div>
-<p class="reading overview-scope">核心用户为营销运营，同时面向产品经理和数据分析师。一期围绕圈选方案生成、检查、修改和人工提交展开，下游投放在外部平台完成。</p>
+  <figure class="thinking-shot shot-output">
+    <a href="../assets/up-agent-step-output.jpg" aria-label="查看原图，一期结果工作区"><img src="../assets/up-agent-step-output.jpg" alt="一期结果工作区" width="2878" height="1636" loading="lazy" decoding="async"></a>
+    <figcaption>执行反馈与人群结果并列，运营可以从结果回查过程。</figcaption>
+  </figure>
 </article>
-<article class="chapter chapter-02" id="ch02" aria-labelledby="ch02-title">
-<p class="eyebrow">02 / 业务场景及用户工作流</p><h2 id="ch02-title">运营不仅负责圈出人群，也要对结果可用性负责</h2><p class="pyramid-lead">活动投放前，从业务目标到可投放人群的全链路均由运营承担。</p><div class="business-route" aria-label="运营圈选七步流程，其中第三至第六步发生在 圈选平台内">
-<div class="route-zone route-before"><div class="route-zone-head"><b>业务判断</b><span>圈选平台外</span></div><div class="route-nodes">
-<div class="route-node"><span class="route-number">01 · 运营</span><h3>活动目标</h3><p>明确转化目标与人群特征</p></div>
-<div class="route-node"><span class="route-number">02 · 运营</span><h3>定义人群</h3><p>分析活动，确定想找到哪些用户</p></div>
-</div></div>
-<div class="route-zone route-persona"><div class="route-zone-head"><b>圈选平台</b><span>规则执行与结果决策</span></div><div class="route-nodes">
-<div class="route-node" id="configure-rules"><span class="route-number">03 · 运营</span><h3>配置规则</h3><p>翻译为条件配置并提交圈选</p></div>
-<div class="route-node"><span class="route-number">04 · 平台</span><h3>计算圈选</h3><p>按规则执行人群匹配</p></div>
-<div class="route-node route-check"><span class="route-number">05 · 运营</span><h3>检查结果</h3><p>查看人数与画像判断是否可用</p><span class="route-pass">通过后交付</span></div>
-<div class="route-node route-package"><span class="route-number">06 · 运营确认</span><h3>人群包</h3><p>确认可用后交付目标名单</p></div>
-</div><div class="route-feedback"><div class="route-retry">如不可用，返回规则环节进行修改</div></div></div>
-<div class="route-zone route-after"><div class="route-zone-head"><b>下游使用</b><span>圈选平台外</span></div><div class="route-nodes"><div class="route-node"><span class="route-number">07 · 外部平台投放</span><h3>投放触达</h3><p>用于广告、推送等定向触达</p></div></div></div>
-</div><div class="scene-stakes"><div class="stake-card"><h3>业务目标</h3><p>精准、高效地找到匹配活动的人群。</p></div><div class="stake-card risk"><h3>失败代价</h3><p>成本增加、资源浪费。</p></div></div>
-</article>
-<article class="chapter chapter-03" id="ch03" aria-labelledby="ch03-title">
-<p class="eyebrow">03 / 用户研究与核心问题定义</p><h2 id="ch03-title">三类核心卡点发生在圈选任务的不同环节</h2><p class="p3-lead">上线前，结合工单总结、用户访谈与实际任务链路定位问题。工单数据由产品运营同学提供，产品同学整理总结；我开展用户访谈。上线后主导的用户访谈用于验证与发现后续问题，见第08章。</p>
-<div class="p3-problems"><article class="p3-problem"><div class="p3-problem-id"><b>01</b>核心问题</div><small class="p3-stage">02 定义人群 → 03 配置规则</small><div class="p3-problem-copy"><h3>业务目标难转译为规则</h3><p>知道想找谁，但不会将业务描述转化为标签、行为条件和逻辑关系。</p></div><div class="p3-evidence">工单分析中出现“不知如何圈选”的问题</div></article><article class="p3-problem"><div class="p3-problem-id"><b>02</b>核心问题</div><small class="p3-stage">03 配置规则 → 04 计算圈选 → 05 检查结果</small><div class="p3-problem-copy"><h3>圈选执行衔接复杂</h3><p>结果不符合预期，需要返回规则修改、重新计算与检查。</p></div><div class="p3-evidence">任务链路归纳：检查未通过时需跨步骤反复操作</div></article><article class="p3-problem"><div class="p3-problem-id"><b>03</b>核心问题</div><small class="p3-stage">05 检查结果 → 06 人群包</small><div class="p3-problem-copy"><h3>人群结果难判断</h3><p>已圈出人群，但仍需依赖经验判断是否符合业务目标。</p></div><div class="p3-evidence">用户深访：需结合人数、规则与画像判断结果可用性</div></article></div><div class="p3-conclusion"><b>综合判断</b><span>用户在圈选过程中，缺乏从规则表达、执行反馈到结果验证的连续支持。</span></div>
-</article>
-<article class="chapter chapter-04" id="ch04" aria-labelledby="ch04-title">
-<p class="eyebrow">04 / Why Agent：产品方向与体验目标</p>
-<h2 id="ch04-title">Agent 承接规则转译与执行，运营判断结果并确认使用</h2>
-<p class="page-lead">从业务意图出发，让运营更快获得可检查、可修改的人群方案。</p>
-<section class="c4-workflow" aria-labelledby="c4-workflow-title">
-  <h3 id="c4-workflow-title">从业务意图到人群方案</h3>
-  <ol class="c4-steps">
-    <li><p class="c4-step-role">01 · 运营输入</p><h4>明确业务目标</h4><p>说明活动目标、目标人群与已知约束。</p></li>
-    <li><p class="c4-step-role">02 · Agent 执行</p><h4>转译规则并执行</h4><p>将业务描述转成标签、行为条件与逻辑关系，并推进圈选计算。</p></li>
-    <li><p class="c4-step-role">03 · Agent 返回</p><h4>生成结构化结果</h4><p>返回圈选规则和人群结果，展示人数、活跃度、交易占比和画像。</p></li>
-    <li><p class="c4-step-role">04 · 运营判断</p><h4>检查、调整与确认</h4><p>检查结果是否符合业务目标，必要时修改规则，最终由运营确认使用。</p></li>
-  </ol>
-  <div class="c4-return">如不符合目标，返回第 02 步调整规则并重新计算</div>
-</section>
-<div class="c4-outcomes">
-  <section id="c4-goals" aria-labelledby="c4-goal-title">
-    <h3 id="c4-goal-title">三个体验目标</h3>
-    <dl class="c4-summary">
-      <div><dt>容易开始</dt><dd>从业务意图获得候选规则，降低圈选门槛。</dd><small>步骤 01–02</small></div>
-      <div><dt>结果可判断</dt><dd>用结构化信息辅助运营判断人群是否可用。</dd><small>步骤 03</small></div>
-      <div><dt>规则可控制</dt><dd>保留人工检查、修改和确认能力。</dd><small>步骤 04</small></div>
-    </dl>
-  </section>
-  <section aria-labelledby="c4-roles-title">
-    <h3 id="c4-roles-title">人机协作分工</h3>
-    <dl class="c4-summary">
-      <div><dt>Agent · 执行</dt><dd>理解业务意图，转译规则，执行计算并返回结果。</dd></div>
-      <div><dt>运营 · 判断与确认</dt><dd>定义业务目标，检查结果，按需调整并确认使用。</dd></div>
-    </dl>
-  </section>
-</div>
-</article>
-<article class="chapter chapter-05" id="ch05" aria-labelledby="ch05-title">
 
-<header class="chapter-header">
-  <p class="eyebrow">05 / 界面分工与设计落地</p>
-  <h2 id="ch05-title">对话承接业务意图，规则画布支持检查与调整</h2>
-  <p class="reading intro">双栏工作区将对话与人群结果卡片放在左侧，方便运营描述需求、判断结果。右侧规则画布展开完整的筛选条件与逻辑关系，供运营核对、调整和提交。</p>
-</header>
-<section class="evidence-section" aria-labelledby="c5-evidence-title">
-  <h3 id="c5-evidence-title">双栏工作区如何分工</h3>
-  <div class="c5-interface">
-    <figure class="case-screen">
-      <a class="c5-annotated-screen" href="../assets/up-agent-step-rules.jpg" aria-label="查看双栏工作区原图">
-        <img src="../assets/up-agent-step-rules.jpg" alt="一期双栏工作区，左上为 AI 对话，左下为结果卡片，右侧为规则画布" width="2880" height="1636" loading="lazy" decoding="async">
-        <span class="c5-marker c5-marker-dialogue" aria-hidden="true">01</span>
-        <span class="c5-marker c5-marker-result" aria-hidden="true">02</span>
-        <span class="c5-marker c5-marker-rules" aria-hidden="true">03</span>
-      </a>
-      <figcaption>一期双栏工作区。点击截图可查看原图。</figcaption>
+<article class="chapter" id="ch02" aria-labelledby="ch02-title">
+  <p class="thinking-kicker">02 / 业务洞察与问题定义</p>
+  <h2 id="ch02-title">运营真正需要的是有业务价值的人群</h2>
+  <p>UP Agent 面向营销运营，目标是为活动找到可投放、值得投放的人群。传统流程要求运营把目标翻译成规则，反复计算和检查，最后自行判断人群是否可用。</p>
+  <ol class="thinking-flow" aria-label="业务问题推导">
+    <li><span>业务表象</span><b>跨步骤配置圈选</b></li>
+    <li><span>成本</span><b>翻译规则、反复试算</b></li>
+    <li><span>价值目标</span><b>交付匹配活动的人群</b></li>
+    <li><span>设计机会</span><b>串联意图、执行与验证</b></li>
+  </ol>
+  <p>表单优化能减少单步操作。Agent 的机会是把分散的规则组织、试算和结果整理串起来，让运营从业务目标进入任务。</p>
+  <p class="thinking-note"><b>研究依据</b> 项目早期材料记录了季度 925 条工单与 7 位用户深访。工单反映了规则转译门槛，访谈指出运营需结合人数、规则和画像判断可用性。</p>
+  <div class="thinking-evidence two"><figure class="thinking-shot shot-workflow">
+    <a href="../assets/up-agent-pdf/page-02.jpg" aria-label="查看原图，原有业务链路"><img src="../assets/up-agent-pdf/page-02.jpg" alt="原有业务链路" width="3200" height="1800" loading="lazy" decoding="async"></a>
+    <figcaption>项目材料 / 原流程从活动目标到投放，运营在规则、计算和检查间回退。</figcaption>
+  </figure><figure class="thinking-shot shot-rules">
+    <a href="../assets/up-agent-step-rules.jpg" aria-label="查看原图，一期规则工作区"><img src="../assets/up-agent-step-rules.jpg" alt="一期规则工作区" width="2880" height="1636" loading="lazy" decoding="async"></a>
+    <figcaption>一期 / 右侧规则画布用于回看具体圈选条件。</figcaption>
+  </figure></div>
+</article>
+
+<article class="chapter thinking-priority" id="ch03" aria-labelledby="ch03-title">
+  <p class="thinking-kicker">03 / AI 机制理解与设计转译</p>
+  <h2 id="ch03-title">AI 能力打开产品机会，AI 边界决定协作机制</h2>
+  <p>意图理解、任务规划和工具调用让一个目标可以接上多步任务。模型输出有不确定性，业务规则、数据权限和执行状态仍需由平台约束，并在界面上给人可检查的依据。</p>
+  <figure class="thinking-diagram diagram-mechanisms">
+  <figcaption><span>核心图 02</span> AI 机制 × 体验风险 × 设计决策</figcaption>
+  <svg viewBox="0 0 480 300" role="img" aria-labelledby="mechanisms-title mechanisms-desc">
+    <title id="mechanisms-title">AI 机制 × 体验风险 × 设计决策</title>
+    <desc id="mechanisms-desc">通用机制到设计决策的映射。上下文、关键信息遗漏、条件确认。记忆、历史信息失效、信息更新与纠正。推理与规划、任务拆解偏差、路径调整。工具调用、执行异常、状态反馈与接管。生成与判断、结果不确定、结果验证与人工决策</desc>
+    <text x="66" y="24" class="strong">AI 机制</text><text x="222" y="24" class="strong">体验风险</text><text x="391" y="24" class="strong">设计决策</text><rect x="3" y="39" width="126" height="42" rx="8" class="violet"/><rect x="151" y="39" width="142" height="42" rx="8" class="panel"/><rect x="314" y="39" width="163" height="42" rx="8" class="blue"/><text x="66" y="65" class="">上下文</text><text x="222" y="65" class="">关键信息遗漏</text><text x="395" y="65" class="">条件确认</text><text x="140" y="65" class="small">→</text><text x="303" y="65" class="small">→</text><rect x="3" y="92" width="126" height="42" rx="8" class="violet"/><rect x="151" y="92" width="142" height="42" rx="8" class="panel"/><rect x="314" y="92" width="163" height="42" rx="8" class="blue"/><text x="66" y="118" class="">记忆</text><text x="222" y="118" class="">历史信息失效</text><text x="395" y="118" class="">信息更新与纠正</text><text x="140" y="118" class="small">→</text><text x="303" y="118" class="small">→</text><rect x="3" y="145" width="126" height="42" rx="8" class="violet"/><rect x="151" y="145" width="142" height="42" rx="8" class="panel"/><rect x="314" y="145" width="163" height="42" rx="8" class="blue"/><text x="66" y="171" class="">推理与规划</text><text x="222" y="171" class="">任务拆解偏差</text><text x="395" y="171" class="">路径调整</text><text x="140" y="171" class="small">→</text><text x="303" y="171" class="small">→</text><rect x="3" y="198" width="126" height="42" rx="8" class="violet"/><rect x="151" y="198" width="142" height="42" rx="8" class="panel"/><rect x="314" y="198" width="163" height="42" rx="8" class="blue"/><text x="66" y="224" class="">工具调用</text><text x="222" y="224" class="">执行异常</text><text x="395" y="224" class="">状态反馈与接管</text><text x="140" y="224" class="small">→</text><text x="303" y="224" class="small">→</text><rect x="3" y="251" width="126" height="42" rx="8" class="violet"/><rect x="151" y="251" width="142" height="42" rx="8" class="panel"/><rect x="314" y="251" width="163" height="42" rx="8" class="blue"/><text x="66" y="277" class="">生成与判断</text><text x="222" y="277" class="">结果不确定</text><text x="395" y="277" class="">结果验证与人工决策</text><text x="140" y="277" class="small">→</text><text x="303" y="277" class="small">→</text>
+  </svg>
+</figure>
+  <p class="thinking-note"><b>一期落地</b> 执行前确认 ID 体系与人群范围。运行反馈随系统实际返回呈现。可纠正的长期记忆、开放式路径调整属于后续方向。</p>
+  <div class="thinking-evidence two"><figure class="thinking-shot shot-input">
+    <a href="../assets/up-agent-step-input.jpg" aria-label="查看原图，一期圈选入口"><img src="../assets/up-agent-step-input.jpg" alt="一期圈选入口" width="2874" height="1636" loading="lazy" decoding="async"></a>
+    <figcaption>条件确认 / 左上先明确圈选 ID 体系，再发起任务。</figcaption>
+  </figure><figure class="thinking-shot shot-process">
+    <a href="../assets/up-agent-step-process.jpg" aria-label="查看原图，一期执行反馈"><img src="../assets/up-agent-step-process.jpg" alt="一期执行反馈" width="2880" height="1636" loading="lazy" decoding="async"></a>
+    <figcaption>状态反馈 / 过程面板随实际返回展示执行信息。</figcaption>
+  </figure></div>
+</article>
+
+<article class="chapter thinking-feature" id="ch04" aria-labelledby="ch04-title">
+  <p class="thinking-kicker">04 / 人机协作范式探索</p>
+  <h2 id="ch04-title">让任务从目标开始，把判断结果放在前面</h2>
+  <figure class="thinking-diagram diagram-paradigm">
+  <figcaption><span>核心图 03</span> 人机协作范式重构</figcaption>
+  <svg viewBox="0 0 480 362" role="img" aria-labelledby="paradigm-title paradigm-desc">
+    <title id="paradigm-title">人机协作范式重构</title>
+    <desc id="paradigm-desc">业务洞察与 AI 机制理解共同推导体验重构。任务、配置圈选规则、生成与价值判断。角色、人工操作与协同、AI 执行、人决策。交互、操作驱动、目标驱动。信息、过程与规则优先、结果与价值优先</desc>
+    <rect x="15" y="6" width="207" height="47" rx="8" class="blue"/><rect x="258" y="6" width="207" height="47" rx="8" class="violet"/><text x="118" y="35" class="strong">业务洞察</text><text x="361" y="35" class="strong">AI 机制理解</text><text x="240" y="35" class="arrow">×</text><path d="M118 53L118 66" class="wire"/><path d="M361 53L361 66" class="wire"/><path d="M118 66L361 66" class="wire"/><path d="M240 66L240 79" class="wire"/><rect x="15" y="79" width="450" height="43" rx="8" class="dark"/><text x="240" y="106" class="inverse">体验重构 · 从配置规则到判断业务价值</text><text x="177" y="151" class="strong">传统模式</text><text x="368" y="151" class="strong">Agent 模式</text><rect x="14" y="164" width="68" height="40" rx="8" class="plain"/><rect x="90" y="164" width="174" height="40" rx="8" class="panel"/><rect x="273" y="164" width="192" height="40" rx="8" class="blue"/><text x="48" y="189" class="strong">任务</text><text x="177" y="189" class="">配置圈选规则</text><text x="368" y="189" class="strong">生成与价值判断</text><rect x="14" y="214" width="68" height="40" rx="8" class="plain"/><rect x="90" y="214" width="174" height="40" rx="8" class="panel"/><rect x="273" y="214" width="192" height="40" rx="8" class="blue"/><text x="48" y="239" class="strong">角色</text><text x="177" y="239" class="">人工操作与协同</text><text x="368" y="239" class="strong">AI 执行、人决策</text><rect x="14" y="264" width="68" height="40" rx="8" class="plain"/><rect x="90" y="264" width="174" height="40" rx="8" class="panel"/><rect x="273" y="264" width="192" height="40" rx="8" class="blue"/><text x="48" y="289" class="strong">交互</text><text x="177" y="289" class="">操作驱动</text><text x="368" y="289" class="strong">目标驱动</text><rect x="14" y="314" width="68" height="40" rx="8" class="plain"/><rect x="90" y="314" width="174" height="40" rx="8" class="panel"/><rect x="273" y="314" width="192" height="40" rx="8" class="blue"/><text x="48" y="339" class="strong">信息</text><text x="177" y="339" class="">过程与规则优先</text><text x="368" y="339" class="strong">结果与价值优先</text>
+  </svg>
+</figure>
+  <dl class="thinking-judgments">
+    <div><dt>业务本质</dt><dd>运营要交付有业务价值的人群，圈选是手段。</dd></div>
+    <div><dt>AI 能力洞察</dt><dd>用意图理解、任务规划与工具调用减少人工执行。</dd></div>
+    <div><dt>AI 边界判断</dt><dd>按模型不确定性与业务风险，划定自主执行、结果验证与人工决策的边界。</dd></div>
+    <div><dt>任务重构</dt><dd>从配置规则转向分析目标、生成方案与判断价值。</dd></div>
+    <div><dt>角色重构</dt><dd>AI 承担复杂分析与执行，人判断是否适合投放。</dd></div>
+    <div><dt>交互重构</dt><dd>从操作驱动转向目标驱动，先呈现支持决策的结果。</dd></div>
+  </dl>
+  <div class="thinking-evidence two"><figure class="thinking-shot shot-release">
+    <a href="../assets/up-agent-card-release.png" aria-label="查看原图，一期结果卡片"><img src="../assets/up-agent-card-release.png" alt="一期结果卡片" width="1744" height="1810" loading="lazy" decoding="async"></a>
+    <figcaption>结果优先 / 人数、规则摘要、画像集中呈现。</figcaption>
+  </figure><figure class="thinking-shot shot-submission">
+    <a href="../assets/up-agent-submission.jpg" aria-label="查看原图，一期提交面板"><img src="../assets/up-agent-submission.jpg" alt="一期提交面板" width="2880" height="1636" loading="lazy" decoding="async"></a>
+    <figcaption>人工决策 / 使用配置与确认依然由运营完成。</figcaption>
+  </figure></div>
+  <p>规模、规则摘要和画像优先显示，方便运营先判断值不值得用。对话承接意图和修正，结构化界面承接核对和提交。提交由人确认，因为活动目标和投放代价最终由运营负责。</p>
+</article>
+
+<article class="chapter" id="ch05" aria-labelledby="ch05-title">
+  <p class="thinking-kicker">05 / 体验测量与价值验证</p>
+  <h2 id="ch05-title">用完整任务价值衡量协作，耗时只是其中一项</h2>
+  <figure class="thinking-diagram diagram-measurement">
+  <figcaption><span>核心图 04</span> 人机协作价值测量模型</figcaption>
+  <svg viewBox="0 0 480 214" role="img" aria-labelledby="measurement-title measurement-desc">
+    <title id="measurement-title">人机协作价值测量模型</title>
+    <desc id="measurement-desc">通过任务测试、用户研究、执行日志、业务数据测量价值收益、协作成本与可靠程度。</desc>
+    <rect x="7" y="8" width="150" height="122" rx="8" class="blue"/><text x="82" y="37" class="strong">价值收益</text><text x="82" y="66" class="">结果质量</text><text x="82" y="88" class="">业务收益</text><path d="M82 130L82 156" class="wire"/><rect x="165" y="8" width="150" height="122" rx="8" class="panel"/><text x="240" y="37" class="strong">协作成本</text><text x="240" y="66" class="">执行成本</text><text x="240" y="88" class="">认知成本</text><text x="240" y="110" class="">协调成本</text><path d="M240 130L240 156" class="wire"/><rect x="323" y="8" width="150" height="122" rx="8" class="violet"/><text x="398" y="37" class="strong">可靠程度</text><text x="398" y="66" class="">执行稳定性</text><text x="398" y="88" class="">信任校准</text><path d="M398 130L398 156" class="wire"/><rect x="7" y="156" width="466" height="49" rx="8" class="evaluation"/><text x="240" y="186" class="">任务测试 · 用户研究 · 执行日志 · 业务数据</text>
+  </svg>
+</figure>
+  <div class="thinking-metrics">
+    <figure>
+      <figcaption>圈选耗时 </figcaption>
+      <div class="thinking-bar"><span>原流程</span><div><i style="--bar:100%"></i></div><b>40 分钟</b></div>
+      <div class="thinking-bar"><span>UP Agent</span><div><i style="--bar:37.5%"></i></div><b>约 15 分钟</b></div>
+      <p>圈选耗时下降约 <strong>62.5%</strong>。</p>
     </figure>
-    <ol class="c5-interface-notes">
-      <li><h4 id="c5-intent-title"><span class="c5-number">01</span> AI 对话</h4><p>用自然语言描述业务目标、目标人群和筛选约束。</p></li>
-      <li><h4><span class="c5-number">02</span> 结果卡片</h4><p>集中展示人数、活跃占比、交易占比和画像，帮助运营判断结果。</p></li>
-      <li><h4 id="c5-rules-title"><span class="c5-number">03</span> 规则画布</h4><p>展开标签、条件组与逻辑关系，支持逐项核对和调整。</p></li>
-    </ol>
+    <div class="thinking-roi"><span>人群包 ROI</span><strong>9.83</strong></div>
   </div>
-</section>
-<section class="c5-judgments" id="c5-framework" aria-labelledby="c5-framework-title">
-  <h3 id="c5-framework-title">三个关键设计判断</h3>
-  <ol>
-    <li><p><strong>降低表达门槛。</strong>用自然语言承接复杂业务需求。</p><a href="#c6-startup-title">设计点 1 · 必要条件前置 <span class="three-square-mark" aria-hidden="true"></span></a></li>
-    <li><p><strong>提升判断效率。</strong>将人数和画像等关键信息前置，减少核对成本。</p><a href="#c6-card-title">设计点 2 · 人数、质量与具体规则 <span class="three-square-mark" aria-hidden="true"></span></a></li>
-    <li><p><strong>保留控制能力。</strong>让规则透明可见，支持人工检查与调整。</p><a href="#c6-modify-title">设计点 3 · 修改路径与人工确认 <span class="three-square-mark" aria-hidden="true"></span></a></li>
+</article>
+
+<article class="chapter" id="ch06" aria-labelledby="ch06-title">
+  <p class="thinking-kicker">06 / 竞品研究与行业判断</p>
+  <h2 id="ch06-title">从任务委托、执行权限和结果核验看协作差异</h2>
+  <p>通用研究 Agent 要组织开放信息，垂直 Agent 则围绕领域数据和工作权限执行。</p>
+  <table class="thinking-matrix">
+    <caption>竞品协作模式对比 · 官方资料研究</caption>
+    <thead><tr><th scope="col">产品 / 形态</th><th scope="col">委托与执行</th><th scope="col">控制与验证</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ChatGPT Deep Research<span>通用 / 对话式</span></th><td>从研究问题生成计划，检索和整理资料。</td><td>可调整计划与来源，从报告回查引用。<a href="https://academy.openai.com/public/clubs/work-users-ynjqu/resources/deep-research">OpenAI 资料</a></td></tr>
+      <tr><th scope="row">Claude Code<span>开发 / 工作台式</span></th><td>围绕代码任务探索、规划并使用工具。</td><td>以权限模式控制操作，可先审计划。<a href="https://code.claude.com/docs/en/how-claude-code-works">Anthropic 文档</a></td></tr>
+      <tr><th scope="row">Salesforce Marketing Cloud Next<span>营销 / 混合式</span></th><td>用自然语言描述人群，生成建议属性。</td><td>管理员启用，营销人员可细化条件、重算人数后发布。<a href="https://help.salesforce.com/s/articleView?id=mktg.mktg_audiences_segment_cocreate.htm&amp;language=en_US&amp;type=5">Salesforce 文档</a></td></tr>
+      <tr><th scope="row">Adobe Audience Agent<span>营销 / 混合式</span></th><td>在侧栏或全屏助手查看人群洞察、创建人群。</td><td>查看细分与管理细分有独立权限，可查询人群规模。<a href="https://experienceleague.adobe.com/en/docs/cx-enterprise-ai/experience-cloud-ai/agents/audience">Adobe 文档</a></td></tr>
+    </tbody>
+  </table>
+  <p>UP Agent 采用对话与结果工作区结合的方式，把圈选验证接进执行过程。一期工作流以单次圈选为单位。</p>
+</article>
+
+<article class="chapter" id="ch07" aria-labelledby="ch07-title">
+  <p class="thinking-kicker">07 / 项目反思与未来演进</p>
+  <h2 id="ch07-title">把 AI 体验当作持续演进的协作系统</h2>
+  <ol class="thinking-flow evolution" aria-label="项目演进路径">
+    <li><span>现有实践</span><b>跑通单次圈选</b></li>
+    <li><span>当前局限</span><b>单次任务难以追踪后续效果</b></li>
+    <li><span>未来演进</span><b>让业务反馈回到下一轮任务</b></li>
   </ol>
-</section>
-<section class="feedback-section" aria-labelledby="c5-feedback-title">
-<h3 id="c5-feedback-title">用户反馈</h3>
-<ul class="c5-feedback-points">
-  <li id="c5-early-feedback"><strong>可用性测试：</strong>卡片式信息表达信息很清晰明确，能快速查看关键信息。</li>
-  <li id="c5-later-feedback"><strong>一期上线访谈：</strong>有用户反馈画布有记忆点，信息清晰，结果展示仍需人工检查。</li>
-</ul>
-</section>
-
+  <dl class="thinking-judgments">
+    <div><dt>问题定义前置</dt><dd>在执行前对齐投放目标、约束和可接受结果。</dd></div>
+    <div><dt>深化行为机制</dt><dd>明确何时主动追问、降级执行或交还控制。</dd></div>
+    <div><dt>体系化测量</dt><dd>在同类任务中持续跟踪质量、成本和可靠性。</dd></div>
+    <div><dt>建立学习闭环</dt><dd>将人工修正、异常和投放反馈回流，验证下一次建议是否改善。</dd></div>
+  </dl>
+  <figure class="thinking-shot shot-phase">
+    <a href="../assets/up-agent-phase-2-workspace.jpg" aria-label="查看原图，二期多任务工作区方案"><img src="../assets/up-agent-phase-2-workspace.jpg" alt="二期多任务工作区方案" width="2880" height="1640" loading="lazy" decoding="async"></a>
+    <figcaption>二期方案 / 探索多任务工作区。</figcaption>
+  </figure>
+  <p class="thinking-close">业务洞察找准问题，AI 机制理解发现机会与边界，体验重构创造新的价值实现方式。</p>
 </article>
-<article class="chapter chapter-06" id="ch06" aria-labelledby="ch06-title">
-
-<header class="chapter-header"><p class="eyebrow">06 / 核心设计决策与方案落地</p><h2 id="ch06-title">先保障任务可执行、结果可判断，再完善规则解释</h2></header>
-<p class="reading section-intro">沿用第05章的检查问题：入口能否启动、结果能否判断、规则能否调整。以下分别说明方案取舍与交互设计。</p>
-<section class="decision startup" aria-labelledby="c6-startup-title">
-<p class="eyebrow">设计点 1 / 容易开始：启动条件</p><h3 id="c6-startup-title">把必要条件放在启动前</h3>
-<div class="reading"><div class="reading"><p>一期任务不能在执行中暂停等待用户补充必要范围，因此将圈选 ID 体系和必要的人群范围确认前置到首页。</p><p>模板和输入提示帮助用户描述目标；具备执行所需条件后，先生成候选方案，再基于具体结果检查和修改。</p></div></div>
-<figure class="case-screen"><a href="../assets/up-agent-step-input.jpg" aria-label="查看原图：圈选首页，左上角为圈选 ID 体系，中央为需求输入区，下方为模板"><img src="../assets/up-agent-step-input.jpg" alt="圈选首页，左上角为圈选 ID 体系，中央为需求输入区，下方为模板" width="2874" height="1636" loading="lazy" decoding="async"></a><figcaption>一期圈选首页。填写目标前可选择圈选 ID 体系，下方模板辅助表达业务需求。</figcaption></figure>
-</section>
-<section class="decision card-decision" aria-labelledby="c6-card-title">
-<p class="eyebrow">设计点 2 / 结果可判断：信息取舍</p><h3 id="c6-card-title">运营可以先判断圈选结果，再核对规则。</h3>
-<div class="comparison card-main-comparison"><div><h4>原计划 <span>规则解释</span></h4><figure class="case-screen"><a href="../assets/up-agent-card-proposal.png" aria-label="查看原图：原计划的圈选结果卡片"><img src="../assets/up-agent-card-proposal.png" alt="原计划的圈选结果卡片" width="1302" height="1350" loading="lazy" decoding="async"><span class="card-mark card-mark-rules" aria-hidden="true"></span></a><figcaption>圈选规则以自然语言进行转译呈现</figcaption></figure></div><div><h4>调整后 <span>判断依据 · 规则摘要与画像</span></h4><figure class="case-screen"><a href="../assets/up-agent-card-release.png" aria-label="查看原图：实际落地的圈选结果卡片"><img src="../assets/up-agent-card-release.png" alt="实际落地的圈选结果卡片" width="1744" height="1810" loading="lazy" decoding="async"><span class="card-mark card-mark-summary" aria-hidden="true"></span><span class="card-mark card-mark-portrait" aria-hidden="true"></span></a><figcaption>规则摘要和画像共同辅助初步判断，完整规则在详情卡核对</figcaption></figure></div></div>
-<ul class="decision-note reading">
-  <li><strong>产品目标：</strong>首版优先验证核心圈选能力，让用户能判断圈选结果、核对圈选条件。</li>
-  <li><strong>用户习惯：</strong>前期调研发现，用户先看圈了多少人，再判断人群是否符合营销目标，最后核对具体规则。</li>
-  <li><strong>研发限制：</strong>因周期短研发难以将复杂规则准确转译成自然语言表达。</li>
-  <li><strong>设计决策：</strong>按用户的查看顺序，卡片突出人数和画像，保留简短的规则摘要。详情直接展示完整的原始条件，以满足落地限制和用户需求的平衡。</li>
-</ul>
-<section class="metric-case" aria-labelledby="c6-metric-title"><h4 id="c6-metric-title">让用户看到数据时，也能理解指标含义</h4><ol class="logic-flow"><li><b>用户反馈</b><p>上线前，用户关注活跃度、活跃占比等关键数据，但对数据口径缺少理解。</p></li><li><b>问题判断</b><p>仅展示数值不足以帮助用户正确理解数据，需要让指标含义在查看时可解释。</p></li><li><b>设计调整</b><p>在关键数据旁增加口径与指标解释说明，供用户查看数据时参考。</p></li></ol></section>
-</section>
-<section class="decision modification" aria-labelledby="c6-modify-title">
-<p class="eyebrow">设计点 3 / 规则可控制：修改与使用</p><h3 id="c6-modify-title">支持修改，使用前仍由人确认</h3>
-<p class="reading section-intro">候选方案不需要一次命中全部要求。用户检查结果后，可以继续提出调整；处理路径取决于修改是否影响整体圈选规则。</p>
-<div class="modification-paths branch-diagram" aria-label="用户检查后提出调整，按是否影响整体规则选择处理路径"><p class="branch-entry">用户检查结果后提出调整</p><p class="branch-question">是否影响整体圈选规则？</p><dl class="branch-grid"><div><dt>不影响整体规则</dt><dd>局部处理，不重新执行完整任务流。</dd></div><div><dt>影响整体规则</dt><dd><strong>完整重跑</strong><ul><li>对话区更新过程</li><li>结果面板保留旧结果</li><li>新结果返回后替换</li></ul></dd></div></dl><p class="branch-exit">处理后由用户检查结果；正式使用仍需人工确认。<a href="#c6-submit-title">查看提交配置 <span class="three-square-mark" aria-hidden="true"></span></a></p></div>
-<div class="storyboard"><p class="figure-label">数量调整的两个反馈状态</p><div class="scene-grid"><div><h4>提出修改</h4><figure class="case-screen"><a href="../assets/up-agent-adjustment-request.jpg" aria-label="查看原图：多轮对话中提出调整目标人数"><img src="../assets/up-agent-adjustment-request.jpg" alt="多轮对话中提出调整目标人数" width="2880" height="2150" loading="lazy" decoding="async"></a><figcaption>提出数量调整后，对话区显示等待反馈。</figcaption></figure></div><div><h4>展示新结果</h4><figure class="case-screen"><a href="../assets/up-agent-adjustment-result.jpg" aria-label="查看原图：同一任务中的新人群结果卡片"><img src="../assets/up-agent-adjustment-result.jpg" alt="同一任务中的新人群结果卡片" width="2880" height="2740" loading="lazy" decoding="async"></a><figcaption>新结果返回后，在同一任务中替换结果卡片。</figcaption></figure></div></div></div>
-<div class="reading"><div class="reading"><h4 id="c6-submit-title">确认使用前，完成必要配置</h4><p>提交前，用户可在设置面板核对人群和使用配置。是否采用以及正式提交，仍由用户判断。</p></div></div>
-<figure class="case-screen"><a href="../assets/up-agent-submission.jpg" aria-label="查看原图：圈选结果的提交使用配置面板"><img src="../assets/up-agent-submission.jpg" alt="圈选结果的提交使用配置面板" width="2880" height="1636" loading="lazy" decoding="async"></a><figcaption>一期提交使用界面。运营核对人群和使用配置后，再决定是否提交。</figcaption></figure>
-</section>
-
-</article>
-<article class="chapter chapter-07" id="ch07" aria-labelledby="ch07-title">
-
-<p class="eyebrow">07 / AI执行机制、技术约束与异常处理</p>
-<h2 id="ch07-title">执行反馈按实际返回内容流式呈现，不预设完整阶段文案</h2>
-<p class="page-lead">设计原本希望把工作流整理成稳定的关键阶段，但 执行系统返回内容存在不确定性，无法稳定填充预设阶段说明。调整后保留过程节点，具体反馈随实际返回逐步呈现。</p>
-<section class="execution-map" id="c7-execution" aria-labelledby="c7-execution-title"><h3 id="c7-execution-title">启动条件前置，执行反馈随实际返回，结果交由人检查</h3><ol class="logic-flow"><li><b>确认必要范围</b><p>圈选 ID 体系与人群范围在启动前确认。</p><a href="#c6-startup-title">对应06启动条件</a></li><li><b>固定工作流执行</b><p>衔接规则提交与圈选计算。</p><a href="#c7-stop">终止后不可原位恢复</a></li><li><b>按实际返回呈现</b><p>保留过程节点，逐步展示反馈。</p><a href="#c7-feedback">反馈与异常的表达边界</a></li><li><b>人工检查结果</b><p>核对规模、规则与画像，再决定修改或使用。</p><a href="#c6-modify-title">返回06修改与确认</a></li></ol><p class="flow-return">检查后需要调整 → 按第06章的规则影响范围选择处理路径。</p></section><div class="p7-logic"><article><span>原设计目标</span><h3>阶段化解释任务</h3><p>预先组织用户能理解的关键步骤与对应说明。</p></article><article><span>落地限制</span><h3>返回内容决定反馈</h3><p>运行中的信息不足以稳定填充每个预设阶段。</p></article><article><span>上线调整</span><h3>随返回内容流式展示</h3><p>保留可识别的过程节点，具体内容按实际返回逐步呈现。</p></article></div>
-<figure class="case-screen"><a href="../assets/up-agent-step-process.jpg" aria-label="查看原图：一期圈选过程中展开的思考过程面板"><img src="../assets/up-agent-step-process.jpg" alt="一期圈选过程中展开的思考过程面板" width="2880" height="1636" loading="lazy" decoding="async"></a><figcaption>一期过程反馈。右侧展开过程节点和已返回的信息，供运营跟进当前任务。</figcaption></figure>
-
-
-<p class="reading section-intro">一期采用固定工作流，不支持自主任务编排。设计能说明执行进展，但不能承诺系统尚不具备的恢复和处理能力。</p><div class="constraint-list"><div><h3 id="c7-stop">终止，不是暂停</h3><p>用户只能终止，不能从终止位置恢复；一期没有自主任务编排。</p></div><div><h3 id="c7-feedback">反馈，不是完整推理</h3><p>任务执行文案不等于模型内部推理；不将界面中的算法说明等同于已经验证的技术实现。</p></div><div><h3>提示边界，不冒充修复</h3><p>缺标签、暂无数据和接口异常需要分别说明，不能用同一种等待状态掩盖差异。一期没有自动诊断、修复或恢复闭环。</p></div></div>
-</article>
-<article class="chapter chapter-08" id="ch08" aria-labelledby="ch08-title">
-<p class="eyebrow">08 / Evolution · 阶段边界</p>
-<h2 id="ch08-title">一期跑通单次圈选，二期方案扩展为持续分析工作区</h2>
-<p class="reading section-intro">两个阶段的变化，体现在任务范围与工作区组织方式的扩展。</p>
-<div class="phase-evolution">
-  <div class="phase-stack">
-    <section class="phase-card"><span>UP1 · 已上线核心闭环</span><h3>完成单次圈选任务</h3><p>业务目标 → 过程反馈 → 结构化结果 → 人工确认。</p><ul><li>自然语言承接意图</li><li>同一会话内局部调整</li></ul></section>
-    <section class="phase-card phase-future"><span>UP2 · 平台化方案</span><h3>延伸到持续分析与多任务协作</h3><p>从单一人群结果，扩展为进度、分析、文件与历史上下文共存的工作区。</p></section>
-  </div>
-  <figure class="case-screen"><a href="../assets/up-agent-phase-2-workspace.jpg" aria-label="查看二期多任务工作区方案界面原图"><img src="../assets/up-agent-phase-2-workspace.jpg" alt="二期多任务工作区方案界面" width="2880" height="1640" loading="lazy"></a><figcaption>UP2 方案界面 · 多步骤进度、规则与洞察结果进入同一工作区。</figcaption></figure>
 </div>
-<div class="chapter-takeaway"><b>项目演进</b><p>UP1 建立单次圈选的人机闭环；UP2 方案进一步承接跨步骤的分析与协作。</p></div>
-<h3 class="validation-title">使用中由人确认，交付中通过协作与反馈完善设计判断</h3><p class="reading section-intro">一期已上线，交付了从目标输入到人工提交的圈选任务链路。初版测试与上线后访谈是不同阶段的验证，正面反馈与使用问题分别保留。</p><section class="collaboration-map" id="c8-collaboration" aria-labelledby="c8-map-title"><h3 id="c8-map-title">两层协作，分别回答如何使用与如何交付</h3><p class="lane-title">使用中的人机协作</p><div class="delivery-summary"><div class="eval-grid logic-flow"><article class="eval-panel verified"><h4>用户提出目标</h4><ul><li>用自然语言描述目标人群</li><li>推荐示例帮助补齐关键条件</li></ul></article><article class="eval-panel verified"><h4>Agent 组织规则与执行</h4><ul><li>规则由系统组织，供用户核对</li><li>过程信息随工作流返回逐步呈现</li><li>界面保留可识别的过程节点</li><li>不预设每个阶段都有完整说明</li></ul></article><article class="eval-panel verified"><h4>用户检查并确认</h4><ul><li>结合规模、规则和画像检查人群</li><li>在同一任务中提出修改并查看新结果</li><li>确认后提交使用</li></ul></article></div></div><p class="flow-return">需要调整时，在同一任务中提出修改，再检查新结果。</p><p class="lane-title">团队交付与研究反馈</p><ol class="logic-flow delivery-flow"><li><b>设计判断与方案</b><span>设计师参与交互、视觉与方案调整</span></li><li><b>Coding 与 PR</b><span>设计师修改静态 UI 和简单交互，提交 PR</span></li><li><b>研发合并与实现</b><span>研发负责业务逻辑、数据流与状态管理</span></li><li><b>上线后访谈</b><span>设计师与产品确定对象，完成访谈研究</span></li></ol><p class="feedback-return"><span aria-hidden="true">↶ </span>反馈回到设计判断：已发现人工核查、标签映射、提交打断等问题；后续修复与回访结果尚未验证。</p></section><div class="contribution-block"><h3>个人贡献与团队分工</h3><dl class="contribution-roles"><div><dt>我的工作</dt><dd>开展上线前访谈，主导上线后用户研究；提出双栏画布，参与方向探索、规则编辑、结果展示和执行反馈的交互与视觉设计，并参与前端 Coding 协作。</dd></div><div><dt>产品与运营</dt><dd>产品运营提供在线工单数据，产品整理总结；与设计沟通研究对象，围绕核心圈选体验确定方向与优先级。</dd></div><div><dt>研发</dt><dd>承担业务逻辑、数据流与状态管理，提供实现约束，并根据设计提交的 PR 进行合并。</dd></div></dl></div><div class="review-feedback"><div><h3>上线后用户反馈</h3><p>一期上线后，我与产品沟通确定研究对象，负责约访、访谈内容、访谈执行及整理总结。<strong class="feedback-positive">自然语言帮助开始任务，</strong><strong class="feedback-issues">但仍有人工核查、卡片关注有限、标签映射与提交打断等问题。</strong></p></div><p class="reading">画布表达的初版测试和上线后反馈见<a href="#c5-feedback-title">第05章</a>；这里重点保留后续问题，不将定性评价外推为总体满意度或效率提升。</p></div><div class="reflection-block"><h3>从反馈与交付中沉淀三条判断</h3><ol class="reflections"><li><strong>保留人对结果的判断。</strong>AI 提供候选，结构化规则让人能够检查、修改并确认使用。</li><li><strong>按真实能力组织反馈。</strong>执行说明服从实际返回，不能靠界面承诺自主编排或异常自愈。</li><li><strong>把对齐放在编码之前。</strong>明确实现边界和合并方式，再投入界面还原，减少无效修改。</li></ol><p class="reading next-note">二期补充探索了持续分析与多能力工作区框架；这里只记录阶段方向，不将二期方案算作一期交付，也不扩展为本人主导后续实现。</p></div>
-</article>
-<article class="chapter chapter-09" id="ch09" aria-labelledby="ch09-title">
-<p class="eyebrow">09 / Appendix · AI Coding</p><h2 id="ch09-title">设计责任延伸到代码交付，让修改真正被理解与合并</h2><p class="reading section-intro">在项目交付周期中，我以设计师身份参与静态 UI、简单交互和视觉还原。<strong>交付复盘发现，未提前对齐和修改未被采用会造成返工。</strong></p><dl class="coding-metrics"><div><dt>项目交付周期</dt><dd>1 个月</dd></div><div><dt>Coding 改动复盘</dt><dd>38 条</dd></div><div><dt>无效协作投入，主要源于未提前对齐</dt><dd>约 24%</dd></div></dl><div class="appendix-grid"><article class="appendix-card"><span>01 协作边界</span><h3>让设计投入进入合适阶段</h3><p>前端负责业务逻辑、数据流与状态管理；我修改首页动效、结果卡片及交互反馈、圆角等细节，自行提交 PR，由前端根据 PR 合并。</p></article><article class="appendix-card"><span>02 投入价值</span><h3>把对齐放在编码之前</h3><p>编码前判断是否必要、三方是否一致、能否快速交付，控制返工成本。</p></article><article class="appendix-card"><span>03 接入成本</span><h3>让修改能够被直接合并</h3><p>按功能整理提交、参考仓库规范命名，并补充交互与视觉改动说明。</p></article><article class="appendix-card"><span>04 可复用资产</span><h3>把个人经验转成团队方法</h3><p>沉淀组件修改引导 Skill 与设计模式 Agent。</p></article></div><div class="chapter-takeaway"><b>实践收获</b><p>“会写代码”不是终点，关键是判断何时投入、如何降低合并成本，并让有效经验可以复用。</p></div>
-</article>
 <section id="pdf-view" aria-label="UP Agent PDF 版" hidden>
-  <p class="pdf-open-row"><a href="../assets/up-agent-1215.pdf?v=1215" target="_blank" rel="noopener">在新标签页打开 PDF <span class="three-square-mark" aria-hidden="true"></span></a></p>
+  <p class="pdf-open-row"><a href="../assets/up-agent-background-revised.pdf" target="_blank" rel="noopener">在新标签页打开 PDF <span class="three-square-mark" aria-hidden="true"></span></a></p>
   <div class="pdf-pages"></div>
   <template>
       <img src="../assets/up-agent-pdf/page-01.jpg?v=1215" alt="UP Agent PDF 第 1 页" width="3200" height="1800" loading="lazy" decoding="async">
       <img src="../assets/up-agent-pdf/page-02.jpg?v=1214" alt="UP Agent PDF 第 2 页" width="3200" height="1800" loading="lazy" decoding="async">
-      <img src="../assets/up-agent-pdf/page-03.jpg?v=1214" alt="UP Agent PDF 第 3 页" width="3200" height="1800" loading="lazy" decoding="async">
+      <img src="../assets/up-agent-pdf/page-03.jpg?v=background-revised" alt="UP Agent PDF 第 3 页" width="3200" height="1800" loading="lazy" decoding="async">
       <img src="../assets/up-agent-pdf/page-04.jpg?v=1214" alt="UP Agent PDF 第 4 页" width="3200" height="1800" loading="lazy" decoding="async">
       <img src="../assets/up-agent-pdf/page-05.jpg?v=1214" alt="UP Agent PDF 第 5 页" width="3200" height="1800" loading="lazy" decoding="async">
       <img src="../assets/up-agent-pdf/page-06.jpg?v=1214" alt="UP Agent PDF 第 6 页" width="3200" height="1800" loading="lazy" decoding="async">

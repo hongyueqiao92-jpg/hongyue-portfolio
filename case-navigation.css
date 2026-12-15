@@ -85,9 +85,40 @@
   grid-template-rows: var(--pdf-opening-height);
 }
 
-:is(#pdf-view .pdf-pages, .project-pdf-pages) > img:first-child {
+:is(#pdf-view .pdf-pages, .project-pdf-pages) > img {
   place-self: center;
-  width: auto;
-  max-width: 100%;
-  max-height: calc(var(--pdf-opening-height) - 24px);
+  width: min(100%, calc((var(--pdf-opening-height) - 24px) * 16 / 9));
+}
+
+/* Project HTML typography */
+:is([data-project-html], .thinking) {
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+}
+:is([data-project-html], .thinking) :is(h1, h2) {
+  font: 600 24px/1.4 Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: normal;
+}
+:is([data-project-html], .thinking) h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+/* Invert the SVG viewBox scale so labels retain their CSS pixel size. */
+.thinking-diagram, .study .plate {
+  container-type: inline-size;
+  --drawing-width: 480px;
+  --drawing-limit: 620px;
+}
+.thinking-feature .thinking-diagram { --drawing-limit: 700px; }
+.study .plate {
+  --drawing-width: 400px;
+  --drawing-limit: 680px;
+}
+:is(.thinking-diagram, .study .plate) svg {
+  --label-scale: tan(atan2(var(--drawing-width), min(100cqw, var(--drawing-limit))));
+  --diagram-label: min(17px, calc(14px * var(--label-scale)));
+  --diagram-detail: min(16px, calc(13px * var(--label-scale)));
+  --diagram-symbol: min(22px, calc(18px * var(--label-scale)));
 }

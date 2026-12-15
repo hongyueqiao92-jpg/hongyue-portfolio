@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="乔红月的教育产品设计实践，涵盖 AI 教育研究产品探索和直播课堂体验设计。">
-  <title>AI 教育产品设计｜乔红月</title>
+  <title>AI 时代的教育研究与产品探索｜乔红月</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="styles.css">
   <script src="../case-navigation.js" defer></script>
@@ -12,210 +12,295 @@
 <link rel="canonical" href="https://hongyueqiao92-jpg.github.io/hongyue-portfolio/education/">
 <meta property="og:url" content="https://hongyueqiao92-jpg.github.io/hongyue-portfolio/education/">
 <link rel="stylesheet" href="../arrow-motif.css">
-<link rel="stylesheet" href="../case-navigation.css?v=pdf-center">
+<link rel="stylesheet" href="../case-navigation.css?v=1215b">
 <link rel="stylesheet" href="../project-format.css">
-<script src="../project-format.js?v=pdf-center" defer></script>
+<script src="../project-format.js" defer></script>
+<style>
+  .education-design .study { --blue: #285a92; --wash: #eff6fc; }
+  .study .education-rail { --chapter-rail-height: 324px; }
+  .study .education-chapter > p:not(.meta), .study details p { margin: 14px 0; max-width: 46em; line-height: 1.85; }
+  .study .education-chapter .meta, .study strong { color: var(--blue); }
+  .study .plate { margin: 24px 0; background: linear-gradient(125deg,#f2f8fe,#f7f7fc); border-radius: 16px; padding: clamp(12px,2.3vw,28px); }
+  .study .plate figcaption { font-size: 16px; font-weight: 600; color: #202f46; margin: 0 0 18px; }
+  .study .plate svg { display: block; width: 100%; max-width: 680px; margin: auto; font-size: var(--diagram-label, 14px); text-anchor: middle; fill: #253950; }
+  .study .plate rect { fill: white; stroke: #d7e3ef; }
+  .study .plate .focus { fill: #dcecff; stroke: #bfd7ee; }
+  .study .plate .key { fill: #23538b; font-weight: 600; }
+  .study .plate path { stroke: #739aca; stroke-width: 1.5; fill: none; }
+  .study .plate .dark { fill: #254d7d; stroke: none; }
+  .study .plate .light { fill: white; font-weight: 600; }
+  .study .spread, .study .cases { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin: 22px 0; }
+  .study .spread > div, .study .cases > section { border-top: 1px solid var(--line); padding: 16px 0; }
+  .study .spread p, .study .cases p { margin: 8px 0; line-height: 1.75; }
+  .study .cases { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .study .cases h3 { margin: 0 0 12px; }
+  .study .cases img { width: 100%; aspect-ratio: 16/9; object-fit: contain; display: block; background: #f6f8fc; border-radius: 10px; }
+  .study .cases summary, .study .cases a:not(:has(img)), .study .spread a, .study .jump a { text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+  .study .jump { display: flex; gap: 12px 24px; flex-wrap: wrap; }
+  .study .criteria { display: grid; grid-template-columns: auto 1fr; gap: 12px 22px; margin: 16px 0; }
+  .study .criteria dt { font-weight: 600; }
+  .study .criteria dd { margin: 0; color: var(--muted); }
+  .study .focus-list { padding-left: 1.4em; line-height: 2; }
+  .study .thread { padding: 16px; border-left: 3px solid #7da5d0; background: var(--wash); }
+  @media(max-width: 980px) {
+    .study .cases, .study .spread { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media(max-width: 520px) {
+    .study .plate { margin-inline: -10px; padding: 14px 6px; }
+    .study .plate figcaption { padding-left: 8px; }
+    .study .criteria { grid-template-columns: 1fr; gap: 4px; }
+    .study .criteria dt { margin-top: 10px; }
+  }
+</style>
 </head>
 <body class="education-design">
   <a class="skip" href="#main">跳至正文</a>
   <div class="shell" id="top">
     <header class="header">
       <div class="project-format-actions"><a class="detail-home-link" href="../index.html"><span class="three-square-mark arrow-left" aria-hidden="true"></span>回首页</a><div class="project-format-switch" role="group" aria-label="项目展示版本" hidden>
-  <button type="button" data-format="html" aria-pressed="true">HTML 版</button>
   <button type="button" data-format="pdf" aria-pressed="false" aria-controls="project-pdf">PDF 版</button>
+  <button type="button" data-format="html" aria-pressed="true">HTML 版</button>
 </div></div>
     </header>
-    <main id="main" data-project-html>
-      <section class="hero" aria-labelledby="page-title">
-        <h1 id="page-title">AI 教育产品设计</h1>
-        <p class="intro">从行业认知和设计方法，到 AI 教育产品顾问实践、NextEdu 与好未来的三个案例。</p>
+
+    <main id="main" class="study" data-project-html>
+      <section class="hero" id="research" aria-labelledby="page-title">
+        <h1 id="page-title">AI 时代的教育研究与产品探索</h1>
+        <p class="intro">孩子用 AI 做完了一件作品，怎么知道他学会了什么？从这个问题出发，我沿着教育目标、行业生态和学习行为，寻找产品可以介入的时刻。</p>
       </section>
       <div class="case-layout education-chapters">
-        <nav class="chapters education-rail" aria-label="教育设计章节">
-        <a href="#industry"><span class="chapter-label"><span class="chapter-number">01</span> 行业变革</span></a>
-        <a href="#method"><span class="chapter-label"><span class="chapter-number">02</span> 设计方法</span></a>
-        <a href="#ai-education-consulting"><span class="chapter-label"><span class="chapter-number">03</span> 顾问实践</span></a>
-        <a href="#nextedu"><span class="chapter-label"><span class="chapter-number">04</span> NextEdu</span></a>
-        <a href="#tal"><span class="chapter-label"><span class="chapter-number">05</span> 好未来</span></a>
+        <nav class="chapters education-rail" aria-label="教育研究章节">
+          <a href="#value"><span class="chapter-label"><span class="chapter-number">01</span> 教育本质与价值</span></a>
+          <a href="#industry"><span class="chapter-label"><span class="chapter-number">02</span> 行业趋势与政策</span></a>
+          <a href="#ecosystem"><span class="chapter-label"><span class="chapter-number">03</span> 教育生态</span></a>
+          <a href="#opportunity"><span class="chapter-label"><span class="chapter-number">04</span> 领域与机会</span></a>
+          <a href="#future"><span class="chapter-label"><span class="chapter-number">05</span> AI 与未来教育</span></a>
+          <a href="#method"><span class="chapter-label"><span class="chapter-number">06</span> 产品设计方法</span></a>
+          <a href="#practice"><span class="chapter-label"><span class="chapter-number">07</span> 产品探索与实践</span></a>
         </nav>
         <div class="case-content">
+<article class="chapter education-chapter" id="value" aria-labelledby="value-title">
+  <p class="meta">01 / 教育本质与价值</p>
+  <h2 id="value-title">教育的价值，要看知识能否转化为能力和自主选择</h2>
+  <p>我会把一次创作拆成三个可观察的问题。孩子能说清方法吗？换一个主题还能用吗？面对不同建议，能解释自己的取舍吗？</p>
+  <p class="thread"><strong>知识</strong>　理解方法　→　<strong>能力</strong>　迁移应用　→　<strong>个体成长</strong>　自主判断</p>
+  <p>在青少年创作平台的顾问实践中，我把“已经有想法”和“想直接动手”分成两个入口。让孩子决定何时需要帮助，是把自主性落实到界面的第一步。能力变化还需通过新任务观察。</p>
+</article>
 <article class="chapter education-chapter" id="industry" aria-labelledby="industry-title">
-  <p class="meta">01 / 行业认知</p>
-  <h2 id="industry-title">AI 时代的教育产品变革</h2>
-  <p class="education-question">AI 时代的教育产品发生了什么变化？</p>
-  <p class="education-copy">我在这些案例中关注的不只是 AI 能做什么，还包括它参与学习、教学和创作后，哪些决定仍应由人做。</p>
-<h3>从预设路径到过程支持</h3>
-<table class="education-compare">
-  <thead><tr><th scope="col">环节</th><th scope="col">传统教育产品的常见做法</th><th scope="col">AI 参与后可探索的做法</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">学习</th><td>按课程或练习路径推进</td><td>根据学习者的提问提供提示与反馈</td></tr>
-    <tr><th scope="row">教学</th><td>教师安排内容、互动与反馈</td><td>AI 协助备课和整理信息，教学判断由教师负责</td></tr>
-    <tr><th scope="row">创造</th><td>从模板或编辑工具起步</td><td>通过对话启发想法、搭建和修改作品</td></tr>
-  </tbody>
-</table>
-<h3>三个变化驱动</h3>
-<ol class="education-steps">
-  <li><strong>AI 能力</strong><span>自然语言交互与生成能力进入学习任务。</span></li>
-  <li><strong>学习目标</strong><span>从完成内容延伸到探究、表达与创造。</span></li>
-  <li><strong>角色关系</strong><span>教师组织与判断，学生探索和创作，AI 按任务提供支持。</span></li>
-</ol>
-<p class="education-copy">产品价值开始覆盖学习过程中的支持。设计需要把 AI 的参与时机、反馈方式和人工判断边界一并考虑。</p>
-<h3>研究资料</h3>
-<div class="education-grid">
-  <div><strong>ISTE AI 标准</strong><p>用于理解学习者和教育者在 AI 环境中的角色。</p></div>
-  <div><strong>Gold Standard PBL 框架</strong><p>用于对照项目式学习中的探究、反馈与成果表达。</p></div>
-</div>
-<a class="text-link" href="#nextedu">查看资料如何组织进 NextEdu <span class="three-square-mark" aria-hidden="true"></span></a></article>
+  <p class="meta">02 / 行业趋势与政策</p>
+  <h2 id="industry-title">四股力量共同改变教育产品的设计边界</h2>
+  <figure class="plate">
+    <figcaption>行业驱动力 · 从外部变化到产品取舍</figcaption>
+    <svg role="img" aria-label="行业驱动力 · 从外部变化到产品取舍" viewBox="0 0 400 208">
+      <path d="M98 70 V83 H302 V70 M98 139 V126 H302 V139 M200 83 V126"/>
+      <rect x="4" y="2" width="188" height="67" rx="10" class=""/>
+      <text x="98" y="28" class="key">政策</text>
+      <text x="98" y="53" class="">明确责任与边界</text>
+      <rect x="208" y="2" width="188" height="67" rx="10" class=""/>
+      <text x="302" y="28" class="key">社会</text>
+      <text x="302" y="53" class="">家庭与学校协作</text>
+      <rect x="4" y="139" width="188" height="67" rx="10" class=""/>
+      <text x="98" y="165" class="key">技术</text>
+      <text x="98" y="190" class="">生成与即时反馈</text>
+      <rect x="208" y="139" width="188" height="67" rx="10" class=""/>
+      <text x="302" y="165" class="key">教育理念</text>
+      <text x="302" y="190" class="">重视发展与迁移</text>
+      <rect x="79" y="85" width="242" height="39" rx="10" class="dark"/>
+      <text x="200" y="110" class="light">谁需要何种支持？</text>
+    </svg>
+  </figure>
+  <div class="spread">
+    <div><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5e7f62e58b53493da4a434e840eef947.html">《家庭教育促进法》</a><p>第二条涵盖生活技能、行为习惯等发展目标，第六条要求建立健全家庭学校社会协同育人机制。</p></div>
+    <div><a href="https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202501/t20250119_1176193.html">《教育强国建设规划纲要（2024—2035年）》</a><p>提出推进教育数字化、完善师生数字素养标准，推动人工智能融入教师培养培训。</p></div>
+  </div>
+  <p><strong>我的判断</strong>　家庭需要日常可用的指导，教师需要能结合学情修订的建议。政策给出了方向，具体需求仍要回到场景中验证。</p>
+</article>
+<article class="chapter education-chapter" id="ecosystem" aria-labelledby="ecosystem-title">
+  <p class="meta">03 / 教育生态</p>
+  <h2 id="ecosystem-title">学习跨越家庭、学校与社会，关键在于反馈如何接续</h2>
+  <figure class="plate">
+    <figcaption>教育生态 · 以一次跨场景探究为例</figcaption>
+    <svg role="img" aria-label="教育生态 · 以一次跨场景探究为例" viewBox="0 0 400 264">
+      <path d="M102 73 L170 109 M298 73 L230 109 M200 155 V187 M90 72 Q10 188 110 215 M310 72 Q390 188 290 215"/>
+      <rect x="4" y="4" width="188" height="70" rx="10" class=""/>
+      <text x="98" y="31" class="key">家庭 · 家长</text>
+      <text x="98" y="56" class="">观察兴趣与困难</text>
+      <rect x="208" y="4" width="188" height="70" rx="10" class=""/>
+      <text x="302" y="31" class="key">学校 · 教师</text>
+      <text x="302" y="56" class="">布置任务并反馈</text>
+      <rect x="106" y="96" width="188" height="70" rx="10" class="focus"/>
+      <text x="200" y="123" class="key">学习者</text>
+      <text x="200" y="148" class="">尝试、表达、修订</text>
+      <rect x="106" y="186" width="188" height="70" rx="10" class=""/>
+      <text x="200" y="213" class="key">社会 · 场馆与机构</text>
+      <text x="200" y="238" class="">提供真实实践场景</text>
+      <text x="55" y="144" class="">分享观察</text>
+      <text x="345" y="144" class="">回看作品</text>
+    </svg>
+  </figure>
+  <p>学前阶段，家长可以记录孩子对植物的提问。进入小学后，教师可将问题转成观察任务，孩子带着场馆记录回课堂解释发现。随着成长，发起和评价任务的责任逐步交给学习者。</p>
+  <p><strong>课堂观察依据</strong>　TAL 的访谈与场景梳理识别出个别提醒、鼓励和辅导需求。全班共用一个课堂，反馈却需要区分接收对象。</p>
+</article>
+<article class="chapter education-chapter" id="opportunity" aria-labelledby="opportunity-title">
+  <p class="meta">04 / 领域与机会</p>
+  <h2 id="opportunity-title">先看全局，再从五个维度的交叉处寻找机会</h2>
+  <figure class="plate">
+    <figcaption>A　教育行业研究地图</figcaption>
+    <svg role="img" aria-label="A　教育行业研究地图" viewBox="0 0 400 455">
+      <path d="M15 36 V361 Q15 381 35 381 H200 V404"/>
+      <path d="M15 36 H34"/>
+      <circle cx="15" cy="36" r="4" fill="#497fbb"/>
+      <rect x="32" y="4" width="364" height="64" rx="10" class=""/>
+      <rect x="32" y="4" width="95" height="64" rx="10" class="focus"/>
+      <text x="79" y="42" class="key">成长阶段</text>
+      <text x="261" y="30" class="">婴幼儿　学前教育　K12</text>
+      <text x="261" y="53" class="">高等教育　职业教育　终身学习</text>
+      <path d="M15 110 H34"/>
+      <circle cx="15" cy="110" r="4" fill="#497fbb"/>
+      <rect x="32" y="78" width="364" height="64" rx="10" class=""/>
+      <rect x="32" y="78" width="95" height="64" rx="10" class="focus"/>
+      <text x="79" y="116" class="key">教育场景</text>
+      <text x="261" y="116" class="">家庭　　　学校　　　社会</text>
+      <path d="M15 184 H34"/>
+      <circle cx="15" cy="184" r="4" fill="#497fbb"/>
+      <rect x="32" y="152" width="364" height="64" rx="10" class=""/>
+      <rect x="32" y="152" width="95" height="64" rx="10" class="focus"/>
+      <text x="79" y="190" class="key">参与角色</text>
+      <text x="261" y="178" class="">学习者　家长　教师</text>
+      <text x="261" y="201" class="">机构　教研与专家</text>
+      <path d="M15 258 H34"/>
+      <circle cx="15" cy="258" r="4" fill="#497fbb"/>
+      <rect x="32" y="226" width="364" height="64" rx="10" class=""/>
+      <rect x="32" y="226" width="95" height="64" rx="10" class="focus"/>
+      <text x="79" y="264" class="key">教育目标</text>
+      <text x="261" y="252" class="">知识　能力　素养</text>
+      <text x="261" y="275" class="">身心发展　创造力</text>
+      <path d="M15 332 H34"/>
+      <circle cx="15" cy="332" r="4" fill="#497fbb"/>
+      <rect x="32" y="300" width="364" height="64" rx="10" class=""/>
+      <rect x="32" y="300" width="95" height="64" rx="10" class="focus"/>
+      <text x="79" y="338" class="key">教育服务</text>
+      <text x="261" y="326" class="">学习支持　教学支持　家庭指导</text>
+      <text x="261" y="349" class="">评价　资源与治理</text>
+      <rect x="29" y="395" width="342" height="54" rx="10" class="dark"/>
+      <text x="200" y="428" class="light">交叉分析 → 具体困难 → 产品假设</text>
+    </svg>
+  </figure>
+  <p>线上与线下是服务形式。先选定人群、情境和目标，再追问现有服务在哪一步失效。</p>
+  <div class="spread">
+    <div><strong>学前教育 × 家庭 × 家长</strong><p>创造力发展 · 家庭指导</p><p>孩子说“我不会画”，家长如何接话？可试验亲子探索卡，用开放提问引出孩子自己的构思。</p></div>
+    <div><strong>K12 × 学校 × 教师</strong><p>表达能力 · 教学支持</p><p>学生交了作品却说不清依据，教师如何追问？可试验按作品生成追问草稿，由教师挑选。</p></div>
+  </div>
+  <h3>B　用五个问题筛选产品机会</h3>
+  <dl class="criteria">
+    <dt>政策趋势</dt><dd>目标与育人方向是否一致，责任由谁承担？</dd>
+    <dt>需求强度</dt><dd>困难出现多频繁，现有办法代价多大？</dd>
+    <dt>AI 赋能价值</dt><dd>根据作品给出追问，能比固定题库多解决什么？</dd>
+    <dt>产品可行性</dt><dd>能否取得合适的样本，安排教师审阅并小范围试用？</dd>
+    <dt>个人能力匹配</dt><dd>能否复用我在创作路径、课堂互动与知识研究中的经验？</dd>
+  </dl>
+  <p>我会优先试做教师追问草稿。课堂互动已有访谈线索，也能用同一批作品比较固定问题和 AI 建议。若教师筛改耗时过长，就先收窄适用任务。</p>
+  <h3>C　个人重点研究领域</h3>
+  <ul class="focus-list"><li>儿童发展与早期教育</li><li>家庭教育与养育者支持</li><li>K12 个性化学习与素养发展</li><li>教师赋能与协同育人</li><li>教育资源与专业知识服务</li></ul>
+</article>
+<article class="chapter education-chapter" id="future" aria-labelledby="future-title">
+  <p class="meta">05 / AI 与未来教育</p>
+  <h2 id="future-title">AI 可以提供线索，把推理和取舍留给学习者</h2>
+  <figure class="plate">
+    <figcaption>AI 教育协作 · 随能力发展逐步撤去提示</figcaption>
+    <svg role="img" aria-label="AI 教育协作 · 随能力发展逐步撤去提示" viewBox="0 0 400 228">
+      <rect x="4" y="4" width="124" height="46" rx="10" class="focus"/>
+      <text x="66" y="33" class="key">提出猜想</text>
+      <path d="M66 50 v22 m-5 -5 l5 5 5 -5"/>
+      <rect x="4" y="78" width="124" height="60" rx="10" class=""/>
+      <text x="66" y="101" class="key">学习者</text>
+      <text x="66" y="125" class="">先说自己的想法</text>
+      <rect x="4" y="151" width="124" height="67" rx="10" class="focus"/>
+      <text x="66" y="177" class="key">AI 支持</text>
+      <text x="66" y="202" class="">追问理由</text>
+      <rect x="138" y="4" width="124" height="46" rx="10" class="focus"/>
+      <text x="200" y="33" class="key">比较方案</text>
+      <path d="M200 50 v22 m-5 -5 l5 5 5 -5"/>
+      <rect x="138" y="78" width="124" height="60" rx="10" class=""/>
+      <text x="200" y="101" class="key">学习者</text>
+      <text x="200" y="125" class="">选择并解释</text>
+      <rect x="138" y="151" width="124" height="67" rx="10" class="focus"/>
+      <text x="200" y="177" class="key">AI 支持</text>
+      <text x="200" y="202" class="">提供反例</text>
+      <rect x="272" y="4" width="124" height="46" rx="10" class="focus"/>
+      <text x="334" y="33" class="key">独立迁移</text>
+      <path d="M334 50 v22 m-5 -5 l5 5 5 -5"/>
+      <rect x="272" y="78" width="124" height="60" rx="10" class=""/>
+      <text x="334" y="101" class="key">学习者</text>
+      <text x="334" y="125" class="">换题再试</text>
+      <rect x="272" y="151" width="124" height="67" rx="10" class="focus"/>
+      <text x="334" y="177" class="key">AI 支持</text>
+      <text x="334" y="202" class="">撤去提示</text>
+    </svg>
+  </figure>
+  <p>顾问项目允许有明确想法的孩子直接编辑。沿着这一原则，我想进一步检验提示何时该退出。若孩子能独立提出第二种做法，就先让他试，再按需显示反例。</p>
+  <p>逐步撤去提示后，孩子在新题中能否独立说明理由？可以比较两次作品的修改记录与口头解释。</p>
+</article>
 <article class="chapter education-chapter" id="method" aria-labelledby="method-title">
-  <p class="meta">02 / 专业方法</p>
-  <h2 id="method-title">教育产品设计方法</h2>
-  <p class="education-question">如何将教育理解转化为产品设计？</p>
-  <p class="education-copy">从教学或学习目标出发，观察真实任务，再决定界面如何支持用户完成任务。</p>
-<ol class="education-steps">
-  <li><strong>理解目标与需求</strong><span>区分用户、场景和关键互动。</span></li>
-  <li><strong>转译为产品体验</strong><span>把教育目标拆成学习路径、角色任务和交互。</span></li>
-  <li><strong>定义协作边界</strong><span>决定 AI、内容和人各自承担什么。</span></li>
-</ol>
-<h3>三个方法模块与项目实践</h3>
-<dl class="education-facts">
-  <div><dt>理解真实任务</dt><dd>从用户、场景和关键互动入手。<a class="text-link" href="#tal">好未来 · 课堂互动与授课任务 <span class="three-square-mark" aria-hidden="true"></span></a></dd></div>
-  <div><dt>设计学习路径与角色体验</dt><dd>把学习目标转成可以完成、检查和继续的行动。<a class="text-link" href="#ai-education-consulting">AI 教育产品顾问实践 · 项目式学习与创作路径 <span class="three-square-mark" aria-hidden="true"></span></a></dd></div>
-  <div><dt>定义 AI、内容与人的角色</dt><dd>让内容提供依据，让 AI 帮助探索，让使用者判断结果。<a class="text-link" href="#nextedu">NextEdu · 研究工作流与 AI 协作 <span class="three-square-mark" aria-hidden="true"></span></a></dd></div>
-</dl>
+  <p class="meta">06 / 产品设计方法</p>
+  <h2 id="method-title">先定义看得见的学习行为，再决定界面怎么做</h2>
+  <figure class="plate">
+    <figcaption>教育产品设计方法 · 从目标推到验证</figcaption>
+    <svg role="img" aria-label="教育产品设计方法 · 从目标推到验证" viewBox="0 0 400 280">
+      <rect x="6" y="3" width="388" height="44" rx="10" class="focus"/>
+      <text x="57" y="31" class="key">教育目标</text>
+      <text x="243" y="31" class="">培养根据理由修订作品的能力</text>
+      <path d="M57 47 v12 m-4 -4 l4 4 4 -4"/>
+      <rect x="6" y="60" width="388" height="44" rx="10" class=""/>
+      <text x="57" y="88" class="key">学习行为</text>
+      <text x="243" y="88" class="">比较两版作品，说出修改原因</text>
+      <path d="M57 104 v12 m-4 -4 l4 4 4 -4"/>
+      <rect x="6" y="117" width="388" height="44" rx="10" class=""/>
+      <text x="57" y="145" class="key">体验障碍</text>
+      <text x="243" y="145" class="">收到建议后直接接受，跳过判断</text>
+      <path d="M57 161 v12 m-4 -4 l4 4 4 -4"/>
+      <rect x="6" y="174" width="388" height="44" rx="10" class=""/>
+      <text x="57" y="202" class="key">交互选择</text>
+      <text x="243" y="202" class="">并排呈现差异，让学生自主取舍</text>
+      <path d="M57 218 v12 m-4 -4 l4 4 4 -4"/>
+      <rect x="6" y="231" width="388" height="44" rx="10" class="focus"/>
+      <text x="57" y="259" class="key">验证依据</text>
+      <text x="243" y="259" class="">换题后仍能解释为什么这样改</text>
+    </svg>
+  </figure>
+  <p>上图是创作任务的设计推演。真实项目中，我也用行为检验功能取舍。NextEdu 试用时，增加视图让比较操作更复杂，我据此提出精简方案。学习产品还需多问一步，操作简化后，学习者是否仍在思考？</p>
 </article>
-<article class="chapter education-chapter" id="ai-education-consulting" aria-labelledby="ai-education-consulting-title">
-  <p class="meta">03 / 重点案例</p>
-  <h2 id="ai-education-consulting-title">AI 教育产品设计顾问实践</h2>
-  <div class="consulting-overview">
-    <div>
-      <p class="education-question">如何从单页面优化走向整体体验建设？</p>
-      <p class="education-copy">我从创作中心的界面优化切入，梳理产品定位、用户任务和设计标准，将项目式学习（PBL）转化为创作路径，并把体验判断整理进设计规范。</p>
-    </div>
-    <dl class="consulting-context">
-      <div><dt>项目角色</dt><dd>AI 教育产品设计顾问</dd></div>
-      <div><dt>合作周期</dt><dd>3 期迭代</dd></div>
-      <div><dt>项目对象</dt><dd>青少年创作学习平台（匿名）</dd></div>
-    </dl>
-  </div>
-
-  <h3>整体推进路径</h3>
-  <ol class="consulting-flow">
-    <li><a href="#diagnosis">问题诊断</a></li>
-    <li><a href="#experience-system">体验构建</a></li>
-    <li><a href="#brand-language">设计体系</a></li>
-    <li><a href="#ai-collaboration">AI 协同探索</a></li>
-  </ol>
-
-  <div class="consulting-practice">
-    <section aria-labelledby="diagnosis">
-      <h3 id="diagnosis">问题诊断</h3>
-      <p>走查创作界面与 AI 生成样本后，我将优化范围从创作中心 UI 扩展到创作路径和设计标准。</p>
-      <ol class="consulting-flow consulting-flow-compact">
-        <li>优化创作中心 UI</li>
-        <li>建立可持续的创作路径与设计标准</li>
-      </ol>
-      <dl class="education-facts">
-        <div><dt>产品定位</dt><dd>需要明确产品支持哪类创作、优先解决什么问题。</dd></div>
-        <div><dt>用户任务</dt><dd>需要让青少年知道从哪里开始、接下来能做什么。</dd></div>
-        <div><dt>设计执行</dt><dd>需要为页面和生成方案建立一致的判断依据。</dd></div>
-      </dl>
+<article class="chapter education-chapter" id="practice" aria-labelledby="practice-title">
+  <p class="meta">07 / 产品探索与实践</p>
+  <h2 id="practice-title">让真实任务检验设计判断</h2>
+  <p class="thread">创作看选择权，研究看依据，教学看反馈对象。三个项目分别留下了设计交付、工具试用和上线实践的证据。</p>
+  <nav class="jump" aria-label="实践入口"><a href="#ai-education-consulting">教育顾问</a><a href="../nextedu/">NextEdu × Next I Do</a><a href="../tal/">TAL</a><a href="../assets/education-1214.pdf?v=1214" target="_blank" rel="noopener">项目 PDF</a></nav>
+  <div class="cases">
+    <section id="ai-education-consulting">
+      <h3>教育顾问 · 匿名</h3>
+      <div class="thread">没有想法 → 灵感启发<br>已有构思 → AI 协作<br>直接动手 → 快捷编辑</div>
+      <p>青少年面对空白创作区，起点各异。三期顾问合作中，我将项目式学习转成三种启动路径，交付体验规范。</p>
+      <details><summary>展开顾问实践</summary>
+        <p id="diagnosis">通过界面走查与 AI 样本评审，我发现入口需要回应不同的创作状态。</p>
+        <p id="experience-system">没想法时从主题示例获得灵感，有构思时邀请 AI 协作，想动手时直接编辑。</p>
+        <p id="brand-language">我把交互原则和视觉规则整理到统一入口。</p>
+        <p id="ai-collaboration">已用代表性任务检查规则定位。</p>
+      </details>
     </section>
-
-    <section aria-labelledby="experience-system">
-      <h3 id="experience-system">将 PBL 转化为创作体验</h3>
-      <p>按青少年的创作状态设计三个入口。先理解主题与任务，再按需调用 AI，创作决定由学习者保留。</p>
-      <dl class="education-facts">
-        <div><dt>没有想法 · 灵感启发</dt><dd>从主题示例出发，找到可继续探索的方向。</dd></div>
-        <div><dt>已有想法 · AI 协作</dt><dd>围绕自己的想法继续构思和搭建。</dd></div>
-        <div><dt>想直接动手 · 快捷编辑</dt><dd>直接进入编辑，完成明确的操作任务。</dd></div>
-      </dl>
-      <ol class="consulting-flow consulting-flow-compact" aria-label="创作过程">
-        <li>理解主题</li><li>按需协作</li><li>完成与迭代</li>
-      </ol>
+    <section id="nextedu">
+      <h3>NextEdu × Next I Do</h3>
+      <a href="assets/nextedu-research.jpg"><img loading="lazy" src="assets/nextedu-research.jpg" alt="NextEdu 知识研究中的 ISTE 标准、PBL 框架和原文入口"></a>
+      <p>教育产品研究常在框架、案例和来源间跳转。我把标准与原文放在一起，让研究者能回查比较依据。</p>
+      <a href="../nextedu/">查看研究工具案例</a>
     </section>
-
-    <section aria-labelledby="ai-collaboration">
-      <h3 id="ai-collaboration">从设计规范到执行检查</h3>
-      <p id="brand-language">将体验目标、交互原则和视觉语言纳入设计规范，并通过统一入口查找适用规则。</p>
-      <ol class="consulting-flow consulting-flow-compact" aria-label="AI 协同设计流程">
-        <li>匹配设计规则</li><li>AI 生成候选</li><li>人工检查与取舍</li>
-      </ol>
-      <dl class="education-facts">
-        <div><dt>已交付</dt><dd>设计规范、规则入口及局部候选评审。</dd></div>
-        <div><dt>已核对</dt><dd>用代表性任务检查规则定位，完成一次结构化静态检查。</dd></div>
-        <div><dt>待验证</dt><dd>跨对话调用、自动触发、生成稳定性与团队采用情况。</dd></div>
-      </dl>
+    <section id="tal">
+      <h3>TAL · 直播课堂</h3>
+      <a href="../tal/assets/student-private-chat.png"><img loading="lazy" src="../tal/assets/student-private-chat.png" alt="学生端一对一私聊界面，已脱敏"></a>
+      <p>课堂中的个别辅导需要定向沟通。学生端一对一互动已上线，能否减少课堂干扰还需课堂观察。</p>
+      <a href="../tal/">查看课堂案例</a>
     </section>
-  </div>
-
-  <h3>关键成果</h3>
-  <div class="education-grid">
-    <div><strong>体验体系</strong><p>把体验目标、入口和设计取舍整理成团队可复用的规范。</p></div>
-    <div><strong>创作路径</strong><p>交付三种启动方式，对应不同创作状态。</p></div>
-    <div><strong>协同机制</strong><p>用规则调用、试生成与人工评审检查方案是否符合设计依据。</p></div>
   </div>
 </article>
-<article class="chapter education-chapter" id="nextedu" aria-labelledby="nextedu-title">
-  <p class="meta">04 / 重点案例</p>
-  <h2 id="nextedu-title">NextEdu 产品研究与探索</h2>
-  <p class="education-question">如何从真实研究需求出发，定义并构建 AI 教育研究产品？</p>
-  <p class="education-copy">从个人竞品研究需求出发，我面向教育产品从业者定义了一个研究工具，把查找资料、比较案例和观察趋势组织成可持续使用的研究空间。</p>
-<h3>产品架构与设计</h3>
-<div class="education-grid">
-  <div><strong>知识研究</strong><p>汇集标准、框架和相关原文。</p></div>
-  <div><strong>产品与设计</strong><p>收录产品案例，支持横向比较。</p></div>
-  <div><strong>行业洞察</strong><p>跟踪行业变化与产品动向。</p></div>
-  <div><strong>家庭教育</strong><p>从家庭学习场景补充观察。</p></div>
-</div>
-<figure class="education-figure"><a href="assets/nextedu-research.jpg" aria-label="查看原图：NextEdu 知识研究界面，展示 ISTE AI 标准、PBL 框架及原文入口"><img src="assets/nextedu-research.jpg" alt="NextEdu 知识研究界面，展示 ISTE AI 标准、PBL 框架及原文入口" width="2718" height="1698" loading="lazy" decoding="async"></a><figcaption>NextEdu 知识研究界面，展示 ISTE AI 标准、PBL 框架及原文入口</figcaption></figure>
-<h3>关键设计决策</h3>
-<p class="education-copy">以学习深度／能力培养为横轴，AI 原生程度为纵轴，先比较产品分布，再查看具体案例。</p>
-<figure class="education-position">
-  <figcaption>二维定位示意 · 纵轴 AI 原生程度，横轴 学习深度／能力培养</figcaption>
-<div class="education-grid education-quadrants">
-  <div><strong>AI 原生工具</strong><p>面向单项任务</p></div>
-  <div><strong>AI 原生能力培养</strong><p>面向持续学习</p></div>
-  <div><strong>传统工具</strong><p>面向单项任务</p></div>
-  <div><strong>传统能力培养</strong><p>面向持续学习</p></div>
-</div></figure>
-<ol class="education-steps">
-  <li><strong>二维定位</strong><span>先用两轴表达产品差异。</span></li>
-  <li><strong>三维与列表</strong><span>WorkBuddy 扩展视图与列表对比。</span></li>
-  <li><strong>精简方案</strong><span>试用中发现操作复杂度增加，我提出精简，WorkBuddy 实现调整。</span></li>
-</ol>
-<h3>AI 协作与产品迭代</h3>
-<dl class="education-facts">
-  <div><dt>产品判断</dt><dd>我定义需求、产品定位和核心交互，并决定迭代取舍。</dd></div>
-  <div><dt>AI 协同设计</dt><dd>ChatGPT 协助梳理产品逻辑、信息架构和方案。</dd></div>
-  <div><dt>实现与优化</dt><dd>WorkBuddy 实现前后台、数据结构与更新机制，再根据试用反馈调整。</dd></div>
-</dl>
-<a class="text-link" href="../nextedu/">查看 NextEdu 完整案例 <span class="three-square-mark" aria-hidden="true"></span></a></article>
-<article class="chapter education-chapter" id="tal" aria-labelledby="tal-title">
-  <p class="meta">05 / 重点案例</p>
-  <h2 id="tal-title">好未来教育产品体验设计</h2>
-  <p class="education-question">如何理解真实教学场景，并将需求转化为产品体验？</p>
-  <p class="education-copy">学生端解决直播课堂中的个别沟通，教师端探索不同课态下的统一授课架构。</p>
-<div class="education-tal-grid">
-<section aria-labelledby="student-case-title"><p class="meta">学生端 · 已上线</p><h3 id="student-case-title">课堂互动功能</h3>
-<dl class="education-facts">
-  <div><dt>教学场景与需求</dt><dd>从访谈与场景归纳中识别个别辅导、提醒和鼓励的需要。</dd></div>
-  <div><dt>课堂互动五个观察维度</dt><dd>用沟通对象、教学环节、触发原因、形式和目标对照场景。</dd></div>
-  <div><dt>1V1 私聊与提醒</dt><dd>深入沟通走音视频私聊，短时触达使用轻量提醒。</dd></div>
-  <div><dt>上线与用户回访</dt><dd>两项功能已上线，仍需通过用户回访与数据核实实际收益。</dd></div>
-</dl>
-<figure class="education-figure"><a href="../tal/assets/page_09.png" aria-label="查看原图：课堂互动分析，归纳沟通对象、教学环节、触发原因与形式"><img src="../tal/assets/page_09.png" alt="课堂互动分析，归纳沟通对象、教学环节、触发原因与形式" width="2560" height="1440" loading="lazy" decoding="async"></a><figcaption>课堂互动分析，归纳沟通对象、教学环节、触发原因与形式</figcaption></figure>
-<figure class="education-figure"><a href="../tal/assets/student-private-chat.png" aria-label="查看原图：学生端 1V1 私聊课堂界面（已脱敏）"><img src="../tal/assets/student-private-chat.png" alt="学生端 1V1 私聊课堂界面（已脱敏）" width="1111" height="733" loading="lazy" decoding="async"></a><figcaption>学生端 1V1 私聊课堂界面（已脱敏）</figcaption></figure>
-<figure class="education-figure"><a href="../tal/assets/student-reminder.png" aria-label="查看原图：学生端 1V1 提醒界面（已脱敏）"><img src="../tal/assets/student-reminder.png" alt="学生端 1V1 提醒界面（已脱敏）" width="958" height="718" loading="lazy" decoding="async"></a><figcaption>学生端 1V1 提醒界面（已脱敏）</figcaption></figure>
-</section><section aria-labelledby="teacher-case-title"><p class="meta">教师端 · 方案完成，未上线</p><h3 id="teacher-case-title">云课堂 V3.0</h3>
-<dl class="education-facts">
-  <div><dt>多课态与教学场景</dt><dd>梳理不同课态和设备条件下的授课任务。</dd></div>
-  <div><dt>六大功能区域</dt><dd>全局信息、教学内容、教学辅助、通用功能、互动功能和教学工具。</dd></div>
-  <div><dt>整体信息架构</dt><dd>以教学内容为中心，在统一架构内按课态及学科增删功能。</dd></div>
-  <div><dt>教师操作体验</dt><dd>支持左右换位适配站位，主操作区放在底部便于触达。</dd></div>
-</dl>
-<figure class="education-figure"><a href="../tal/assets/teacher-six-zones.png" aria-label="查看原图：教师端六区架构原设计稿"><img src="../tal/assets/teacher-six-zones.png" alt="教师端六区架构原设计稿" width="1068" height="590" loading="lazy" decoding="async"></a><figcaption>教师端六区架构原设计稿</figcaption></figure>
-<figure class="education-figure"><a href="../tal/assets/teacher-workbench.png" aria-label="查看原图：教师端授课工作台整体设计稿"><img src="../tal/assets/teacher-workbench.png" alt="教师端授课工作台整体设计稿" width="1190" height="686" loading="lazy" decoding="async"></a><figcaption>教师端授课工作台整体设计稿</figcaption></figure>
-</section></div><a class="text-link" href="../tal/">查看好未来完整案例 <span class="three-square-mark" aria-hidden="true"></span></a></article>
         </div>
       </div>
     </main>

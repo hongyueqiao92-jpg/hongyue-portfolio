@@ -1,0 +1,217 @@
+.case-layout.is-pdf-view .thinking { display: none; }
+
+.thinking {
+  --thinking-accent: #36558a;
+  --thinking-blue: #edf5fa;
+  --thinking-violet: #f0eef9;
+  --thinking-line: #dce2ea;
+}
+
+.thinking .chapter > h2 {
+  font-size: 24px;
+  line-height: 1.4;
+  margin: 8px 0 16px;
+}
+
+.thinking .chapter p { line-height: 1.8; }
+
+.thinking-intro {
+  margin-bottom: clamp(36px, 6vw, 72px);
+  padding: clamp(20px, 4vw, 42px);
+  background: linear-gradient(122deg, #eef6fa, #f4f2fb 72%, #f9f9fa);
+  border-radius: 18px;
+}
+
+.thinking-intro h1 {
+  margin: 8px 0 12px;
+  font-size: 24px;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.thinking-intro p:last-child { margin-bottom: 0; }
+
+.thinking-kicker, .thinking-diagram figcaption span {
+  color: var(--thinking-accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.thinking-diagram {
+  margin: 24px 0;
+  padding: clamp(12px, 2.6vw, 28px);
+  border: 1px solid var(--thinking-line);
+  border-radius: 16px;
+  background: #fafbfd;
+}
+
+.thinking-diagram figcaption {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+  margin: 0 0 16px;
+}
+
+.thinking-diagram figcaption span { margin-right: .65em; }
+
+.thinking-diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.thinking-diagram .panel { fill: #fff; stroke: #dce2ea; }
+.thinking-diagram .blue { fill: #e7f3fa; }
+.thinking-diagram .violet { fill: #ebe8f8; }
+.thinking-diagram .evaluation, .thinking-diagram .plain { fill: #edf0f4; }
+.thinking-diagram .dark { fill: #263b60; }
+.thinking-diagram .wire { stroke: #8492a8; stroke-width: 1.2; }
+.thinking-diagram text {
+  fill: #24334d;
+  text-anchor: middle;
+  font-size: var(--diagram-label, 14px);
+}
+.thinking-diagram .strong, .thinking-diagram .inverse { font-weight: 700; }
+.thinking-diagram .inverse { fill: #fff; }
+.thinking-diagram .small { font-size: var(--diagram-detail, 13px); }
+.thinking-diagram .arrow { font-size: var(--diagram-symbol, 18px); fill: #486696; }
+
+.thinking-feature .thinking-diagram {
+  background: linear-gradient(145deg, #f3f9fc, #f1eef9);
+  padding-block: clamp(18px, 4vw, 38px);
+}
+
+.thinking-feature .thinking-diagram svg { max-width: 700px; }
+.thinking-priority .thinking-diagram { background: #f6f5fb; }
+
+.thinking-evidence.two,
+.thinking-judgments,
+.thinking-metrics {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.thinking .thinking-shot { margin: 20px 0; }
+.thinking-shot a {
+  display: grid;
+  place-items: center;
+  background: #f6f7fa;
+  border: 1px solid var(--thinking-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.thinking-shot img { display: block; width: 100%; height: auto; }
+.thinking-shot.shot-release img { max-height: 260px; object-fit: contain; }
+.thinking-shot figcaption { color: var(--secondary); margin: 8px 0 0; }
+.thinking .thinking-note {
+  padding: 12px 14px;
+  border-left: 2px solid #8299bb;
+  background: #f5f7fa;
+  font-size: 14px;
+}
+
+.thinking-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  gap: 16px;
+  margin: 24px 0;
+  padding: 0;
+}
+.thinking-flow.evolution { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.thinking-flow li {
+  position: relative;
+  padding: 10px;
+  border-top: 2px solid #a6bdd6;
+  background: #f5f8fb;
+}
+
+.thinking-flow li + li::before {
+  content: '→';
+  position: absolute;
+  left: -16px;
+  color: #566882;
+}
+.thinking-flow span, .thinking-matrix th span {
+  display: block;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.thinking-flow b { font-size: 14px; }
+.thinking-judgments > div { border-top: 1px solid var(--thinking-line); padding: 10px 0; }
+.thinking-judgments dt { font-weight: 700; }
+.thinking-judgments dd { margin: 4px 0 0; color: #4d535f; }
+
+.thinking-metrics { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.thinking-metrics figure, .thinking-roi {
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--thinking-blue);
+}
+.thinking-metrics figcaption { margin: 0 0 12px; font-weight: 700; }
+.thinking-metrics small { color: var(--secondary); font-weight: 400; }
+.thinking-metrics p { margin-bottom: 0; }
+.thinking-bar {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 5em minmax(0, 1fr) 6em;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.thinking-bar div { background: #dce7f2; border-radius: 3px; }
+.thinking-bar i { display: block; width: var(--bar); height: 9px; background: #5577aa; border-radius: inherit; }
+.thinking-roi { display: grid; align-content: center; background: var(--thinking-violet); }
+.thinking-roi strong { font-size: 34px; color: #2d4267; }
+
+.thinking-matrix {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.thinking-matrix caption { text-align: left; margin-bottom: 8px; font-weight: 700; }
+.thinking-matrix th, .thinking-matrix td {
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  padding: 10px;
+  border-bottom: 1px solid var(--thinking-line);
+}
+.thinking-matrix thead { background: #edf3f9; }
+.thinking-matrix th:first-child { width: 28%; }
+.thinking-matrix a { display: block; width: fit-content; margin-top: 4px; color: var(--thinking-accent); }
+.thinking-close { font-size: 19px; font-weight: 650; }
+
+@media (max-width: 600px) {
+  .thinking-evidence.two, .thinking-metrics { grid-template-columns: minmax(0, 1fr); }
+  .thinking-evidence.two .thinking-shot { margin: 0; }
+  .thinking-evidence.two { margin-block: 18px; }
+  .thinking-flow, .thinking-flow.evolution { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .thinking-flow li + li::before { content: '↓'; left: 12px; top: -16px; line-height: 1; }
+  .thinking-diagram { padding-inline: 4px; }
+  .thinking-diagram figcaption { padding-inline: 8px; }
+  .thinking-matrix th, .thinking-matrix td { padding: 6px; }
+}
+
+.thinking .thinking-diagram figcaption {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+
+@media (min-width: 1024px) {
+  .case-layout .chapters[aria-label="HTML 专业思考篇章节"] a::before { display: none; }
+  .case-layout .chapters[aria-label="HTML 专业思考篇章节"] .chapter-label { opacity: 1; }
+}
