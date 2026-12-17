@@ -384,3 +384,10 @@ a.project-title-link:is(:hover, :focus-visible) { color: var(--ink); border-bott
   .hero-scene .hero-square, .hero-scene .hero-mark { --drift: .45; }
   .hero-scene .hero-mark { --top: 5%; --tile: 6px; }
 }
+
+/* Four-item homepage navigation: align the new consulting link on narrow screens. */
+@media (max-width: 400px) {
+  .shell#top .header nav { gap: 4px; }
+  .shell#top .header nav a { font-size: 12px; min-width: 40px; white-space: nowrap; }
+  .shell#top .header .logo-pixels { gap: 4px; }
+}
