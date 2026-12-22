@@ -20,19 +20,6 @@
       }
     });
   }
-  const work = document.querySelector('#work');
-  const about = document.querySelector('#about');
-  const links = [...document.querySelectorAll('[data-nav]')];
-  let ticking = false;
-  function updateNav() {
-    const marker = innerHeight * 0.4;
-    const current = work.getBoundingClientRect().top <= marker ? 'work' : about.getBoundingClientRect().top <= marker ? 'about' : '';
-    links.forEach(link => current === link.dataset.nav ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
-    ticking = false;
-  }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateNav); } }, { passive: true });
-  addEventListener('resize', updateNav);
-  updateNav();
   document.querySelectorAll('details').forEach(details => {
     const summary = details.querySelector('summary');
     const body = details.querySelector('.summary-body');

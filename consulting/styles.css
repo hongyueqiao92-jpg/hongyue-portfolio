@@ -13,7 +13,10 @@
   font-size: 14px;
   text-decoration: none;
 }
-.site-header nav a:hover { border-bottom: 1px solid currentColor; }
+.consulting a:not(.primary-button, .site-header a) {
+  text-decoration: underline dashed #999 1px;
+  text-underline-offset: 4px;
+}
 .primary-button {
   justify-content: center;
   padding: 10px 20px;
@@ -48,6 +51,7 @@
 .consulting .chapter { margin: 0 0 64px; padding: 0; border: 0; }
 .section-heading { margin-bottom: 24px; }
 .section-heading p { margin-top: 8px; }
+.section-heading a { text-underline-position: under; }
 .case-rows { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .case-rows article {
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -113,7 +117,7 @@
   line-height: 1.7;
   color: var(--secondary);
 }
-.case-note a { color: #191919; padding-block: 8px; text-decoration: underline; text-underline-offset: 4px; }
+.case-note a { color: #191919; padding-block: 8px; }
 .case-note a:hover { color: var(--secondary); }
 .service-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .service-table th, .service-table td {

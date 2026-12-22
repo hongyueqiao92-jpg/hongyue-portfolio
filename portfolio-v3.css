@@ -3,7 +3,12 @@
   max-width: 1320px;
   padding-inline: var(--home-gutter);
 }
-.header nav a { min-width: 44px; justify-content: center; }
+.header nav a { min-width: 44px; justify-content: center; text-decoration: none; }
+.header nav a::after { content: none; }
+.header nav a[aria-current] { font-weight: 600; }
+@media (max-width: 360px) {
+  .shell#top .header { flex-wrap: wrap; height: auto; padding-block: 16px; }
+}
 @media (max-width: 520px) {
   .shell#top .header nav { gap: 10px; }
 }
@@ -383,11 +388,4 @@ a.project-title-link:is(:hover, :focus-visible) { color: var(--ink); border-bott
   .hero-scene { --drift: .45; }
   .hero-scene .hero-square, .hero-scene .hero-mark { --drift: .45; }
   .hero-scene .hero-mark { --top: 5%; --tile: 6px; }
-}
-
-/* Four-item homepage navigation: align the new consulting link on narrow screens. */
-@media (max-width: 400px) {
-  .shell#top .header nav { gap: 4px; }
-  .shell#top .header nav a { font-size: 12px; min-width: 40px; white-space: nowrap; }
-  .shell#top .header .logo-pixels { gap: 4px; }
 }
